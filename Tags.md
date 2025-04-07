@@ -1,0 +1,1 @@
+Tags in Unity are a way to label GameObjects so you can easily find or interact with them in your scripts — without needing to reference them directly.
