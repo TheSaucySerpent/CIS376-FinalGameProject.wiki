@@ -2,8 +2,17 @@ Welcome to the CIS376-FinalGameProject wiki!
 
 # Tutorial
 ---
-    1. Create a new Unity Project. We used Universal 3D as the template, but you can use whatever you like.
-    2. 
+## Basic Setup
+---
+1. Create a new Unity Project. We used Universal 3D as the template, but you can use whatever you like.
+2. In the fresh project, create the following empty folders that will be useful later:
+    * Materials
+    * Scripts
+    * Prefabs
+
+## Initial Movement
+---
+1. 
 
 # References
 ---
