@@ -31,6 +31,25 @@ https://www.youtube.com/@Mikes-Code
 
 ## Initial Shooting 
 ---
+1. Create a Cube on the player named DummyWeapon
+    * Change the scale to (0.15, 0.15, 1) so that it looks more like a gun
+2. Position the gun so that you see it with the camera
+3. Create the Weapon script (look at Basic Shooting video in References or Previous Commits)
+4. Create a Capsule named Bullet
+    * Change the scale to (0.002, 0.002, 0.01) so that it looks more like a bullet
+5. Add a Rigidbody to the Bullet with the following changed settings
+    * Mass: 0.3
+    * Interpolate: Interpolate
+    * Collision Detection: Continuous Dynamic
+    * Constraints: Freeze (X, Y, Z) Rotation
+6. Create the Bullet Script (look at Basic Shooting video in References or Previous Commits)
+7. Put the Bullet script on the Bullet, and make it into a Prefab (put in Prefab folder) - delete the original from the scene
+8. On DummyWeapon, create an empty object named BulletSpawn 
+9. On DummyWeapon, drag the appropriate information to the fields for Bullet Prefab and Bullet Spawn
+10. Add a Trail Renderer to the Bullet prefab (See Basic Shooting video, Previous Commits, or Bullet's section on Wiki)
+11. Create a wall with 3 targets: Red, Green, Blue
+12. Create a test folder inside materials and inside add the BulletTrail material and materials for RGB
+13. Create the Target tag and add to the three targets
 
 # References
 ---
