@@ -19,7 +19,10 @@ Welcome to the CIS376-FinalGameProject wiki!
     * Height: 3.7
 4. Inside the Player object, make a cylinder and name it Body
     * Change the scale to (1.2, 1.8, 1.2)
-5. Inside the scripts folder create the MouseMovement and PlayerMovement scripts
+5. Inside the scripts folder, create the MouseMovement and PlayerMovement scripts
+
+### MouseMovement
+`C:\Users\sjbur\Desktop\CIS376-FinalGameProject\Final-Project\Assets\Scripts\MouseMovement.cs`
 
 # References
 ---
