@@ -6,4 +6,5 @@ We instantiate a bullet rather than using a ray cast. To do this, we instantiate
     * A small mass (we use 0.3)
     * No rotation (freeze the X, Y, and Z rotation in Constraints tab)
     * Interpolation on! This smoothly guesses the position between the last two physics updates, preventing the bullet from using raw physics and looking jittery
+    * Collision Detection: Continuous Dynamic (modes explained on Collision Detection page)
 
