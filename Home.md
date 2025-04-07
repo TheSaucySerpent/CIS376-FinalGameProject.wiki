@@ -19,13 +19,16 @@ Welcome to the CIS376-FinalGameProject wiki!
     * Height: 3.7
 4. Inside the Player object, make a cylinder and name it Body
     * Change the scale to (1.2, 1.8, 1.2)
-5. Inside the scripts folder, create the MouseMovement and PlayerMovement scripts
-
-### MouseMovement
-`C:\Users\sjbur\Desktop\CIS376-FinalGameProject\Final-Project\Assets\Scripts\MouseMovement.cs`
+5. Inside the scripts folder, create the MouseMovement and PlayerMovement scripts (look at Basic Movement video in References or Previous Commits)
+6. Move the camera to the desired position
+7. Create an empty object named GroundCheck and move it to the bottom of the Player
+    * Drag a reference to the Player movement script
+    * Create a Ground layer and set the Ground Mask to be the Ground layer
+8. Set the layer of the Ground object to Ground
 
 # References
 ---
+Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
 
 **Basic Movement:**
 https://www.youtube.com/watch?v=swOfmyJvb98&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=1
