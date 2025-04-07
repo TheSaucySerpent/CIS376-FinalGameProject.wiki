@@ -12,7 +12,14 @@ Welcome to the CIS376-FinalGameProject wiki!
 
 ## Initial Movement
 ---
-1. 
+1. Create a plane, and name it Ground.
+2. Create an empty object, and name it Player
+3. Add Character Controller to the Player, and change these settings:
+    * Step Offset: 0.7
+    * Height: 3.7
+4. Inside the Player object, make a cylinder and name it Body
+    * Change the scale to (1.2, 1.8, 1.2)
+5. Inside the scripts folder create the MouseMovement and PlayerMovement scripts
 
 # References
 ---
