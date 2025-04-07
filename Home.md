@@ -26,6 +26,9 @@ Welcome to the CIS376-FinalGameProject wiki!
     * Create a Ground layer and set the Ground Mask to be the Ground layer
 8. Set the layer of the Ground object to Ground
 
+## Initial Shooting 
+---
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
