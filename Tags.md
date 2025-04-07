@@ -5,4 +5,5 @@ Tags in Unity are a way to label GameObjects so you can easily find or interact 
 
 
 ## Tag Target Example
-![image](https://github.com/user-attachments/assets/fe0b4c52-41a6-40ee-bae6-1f190e3ffc3a)
+![image](https://github.com/user-attachments/assets/7276befd-f119-4ed9-a0d8-4d291aee0902)
+
