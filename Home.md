@@ -1,6 +1,7 @@
 Welcome to the CIS376-FinalGameProject wiki!
 
-Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
+Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos! 
+https://www.youtube.com/@Mikes-Code
 
 # Tutorial
 ---
@@ -34,6 +35,7 @@ Credit to Mike's Code for this tutorial, please Subscribe to him and like his vi
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
+https://www.youtube.com/@Mikes-Code
 
 **Basic Movement:**
 https://www.youtube.com/watch?v=swOfmyJvb98&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=1
