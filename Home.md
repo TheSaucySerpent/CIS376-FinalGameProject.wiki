@@ -1,5 +1,7 @@
 Welcome to the CIS376-FinalGameProject wiki!
 
+Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
+
 # Tutorial
 ---
 ## Basic Setup
