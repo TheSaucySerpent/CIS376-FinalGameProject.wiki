@@ -1,4 +1,5 @@
-We instantiate a bullet rather than using a ray cast. To do this, we instantiate the bullet in the weapon script, and then despawn it after some time. 
+We instantiate a bullet rather than using a ray cast. To do this, we instantiate the bullet in the weapon script, and then despawn it after some time.
+* This will make bullets fall after some distance (projectile) rather than being hitscan like a ray cast! 
 
 ## Creating the Bullet in Unity
 * Create a capsule with very small scale 
