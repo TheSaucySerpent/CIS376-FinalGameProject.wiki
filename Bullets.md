@@ -3,7 +3,7 @@ We instantiate a bullet rather than using a ray cast. To do this, we instantiate
 ## Creating the Bullet in Unity
 * Create a capsule with very small scale 
 * Give this capsule a Rigidbody. This Rigidbody should have:
- * A small mass (we use 0.3)
- * No rotation (freeze the X, Y, and Z rotation in Constraints tab)
- * Interpolation on! This smoothly guesses the position between the last two physics updates, preventing the bullet from using raw physics and looking jittery
+    * A small mass (we use 0.3)
+    * No rotation (freeze the X, Y, and Z rotation in Constraints tab)
+    * Interpolation on! This smoothly guesses the position between the last two physics updates, preventing the bullet from using raw physics and looking jittery
 
