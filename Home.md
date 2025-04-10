@@ -51,6 +51,10 @@ https://www.youtube.com/@Mikes-Code
 12. Create a test folder inside materials and inside add the BulletTrail material and materials for RGB
 13. Create the Target tag and add to the three targets
 
+## Advanced Shooting
+---
+
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -60,3 +64,5 @@ https://www.youtube.com/@Mikes-Code
 https://www.youtube.com/watch?v=swOfmyJvb98&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=1
 **Basic Shooting:**
 https://www.youtube.com/watch?v=woXLV8cIe7s&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=3
+**Advanced Shooting:**
+https://www.youtube.com/watch?v=xgOJwDSARmo&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=10
