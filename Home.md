@@ -61,7 +61,7 @@ https://www.youtube.com/@Mikes-Code
 6. In the bullet script, add another check for if a bullet hits a wall, destroying the bullet if so
 7. Tag the wall with "Wall"
 8. Add shooting modes to the Weapon script (check previous commits or see Advanced Shooting video)
-    * Now we have something that allows us to tailor make different weapons!
+    * Now we have something that allows us to tailor make different weapons! (Some more fine-tuning needed)
 ![image](https://github.com/user-attachments/assets/5ba7756a-95b3-4523-b861-6ff0794d51fb)
 
 
