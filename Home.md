@@ -109,6 +109,7 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ## Shooting at Bottles
 ---
+1. Create a new folder named Models
 
 
 # References
