@@ -62,7 +62,6 @@ https://www.youtube.com/@Mikes-Code
 7. Tag the wall with "Wall"
 8. Add shooting modes to the Weapon script (check previous commits or see Advanced Shooting video)
 
-
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
