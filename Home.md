@@ -64,6 +64,9 @@ https://www.youtube.com/@Mikes-Code
     * Now we have something that allows us to tailor make different weapons! (Some more fine-tuning needed)
 ![image](https://github.com/user-attachments/assets/5ba7756a-95b3-4523-b861-6ff0794d51fb)
 
+## Bullet Impact Effect
+---
+
 
 # References
 ---
@@ -76,3 +79,4 @@ https://www.youtube.com/watch?v=swOfmyJvb98&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 https://www.youtube.com/watch?v=woXLV8cIe7s&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=3
 **Advanced Shooting:**
 https://www.youtube.com/watch?v=xgOJwDSARmo&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=10
+**Bullet Impact Effect**
