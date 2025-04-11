@@ -53,6 +53,14 @@ https://www.youtube.com/@Mikes-Code
 
 ## Advanced Shooting
 ---
+1. Delete all the targets except the red target, and take it out of the wall object
+2. Make the wall shorter, and set the red target on top of it
+3. Add a Rigidbody to the target, and change the mass to 15
+4. duplicate a few more targets on the wall
+5. In the dummy weapon, increate the bullet velocity to 100
+6. In the bullet script, add another check for if a bullet hits a wall, destroying the bullet if so
+7. Tag the wall with "Wall"
+8. Add shooting modes to the Weapon script (check previous commits or see Advanced Shooting video)
 
 
 # References
