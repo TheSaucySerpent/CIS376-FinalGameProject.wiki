@@ -66,6 +66,49 @@ https://www.youtube.com/@Mikes-Code
 
 ## Bullet Impact Effect
 ---
+1. Create a Canvas (UI -> Canvas)
+2. Add an Image to the Canvas named MiddlePoint
+    * Scale: (0.05, 0.05, 1)
+3. Create the Art folder and add the hole and Knob images from the video (check Bullet Impact Effect video)
+4. Drag the knob to the Source Image for the MiddlePoint
+5. Download and Add the Unity Legacy Particle Pack to the project (want BulletImpactStone, which is not in newer version)
+    * Don't worry if the material is purple, we will create our own material!
+6. Drag the BulletImpactStoneEffect to the scene
+    * Right click --> Prefab --> Unpack completely (this is so we can make our own Prefab out of it)
+7. Expand the Prefab and delete the decal
+8. In ImpactDebris on the effect, disable the renderer (don't need extra particles the renderer is creating)
+9. On the prefab, change the Life Time for the Decal Destroyer Script to 100 (makes bullet holes stay longer)
+10. On the prefab, create 3D object --> Quad, and rename it to BulletHole
+    * Remove the mesh collider
+11. Inside the materials folder, create a new material called StoneBulletHole
+    * Drag the hole picture to the Base Map
+    * Workflow Mode: Specular
+    * Surface Type: Transparent
+    * Render Face: Both
+12. Drag the hold image to the Specular Map
+    * Important: Make sure the hole image is a Sprite texture type and Alpha is Transparency (in Advanced settings) is checked!
+13. Drag the created material onto the BulletHole
+    * Change the Offset of the Material to: (-0.04, 0.03)
+14. Change Scale of BulletHole to (0.1, 0.1, 1)
+15. Set Z position of BulletHole to 0.001 (prevents BulletHole from flickering since it is instantiated on the same face as Target)
+16. In the Prefabs folder, create another folder named Effects
+    * Drag the BulletImpactStoneEffect into this folder! (Delete the original from the scene)
+17. Modify the Bullet script and create GlobalReferences accordingly (see Bullet Impact Effect video or past commits)
+18. Add the GlobalReferences script to the GlobalReferences object, set the BulletImpactEffectPrefab to the one made previously
+
+Note: If you get Post Processing errors (Credit to Mike's Code)
+    * Package manger --> Unity Registry --> Post Processing --> Update 
+
+19. Create a Grey test material and put it on all of the targets
+20. Change aspects of the DummyWeapon
+    * Shooting Delay: 0.2
+    * Bullet Velocity: 500
+21. Remove Trail Renderer from the Bullet Prefab 
+22. Increase the mass of the targets to 70 (to account for new velocity)
+23. In the BulletImpactHole Prefab, change the smoothness to to 0. This makes it look more realistic
+
+## Shooting at Bottles
+---
 
 
 # References
