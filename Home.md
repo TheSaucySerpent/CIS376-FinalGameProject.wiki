@@ -110,7 +110,20 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 ## Shooting at Bottles
 ---
 1. Create a new folder named Models
-
+2. Download this asset from the Unity Store: https://assetstore.unity.com/packages/3d/props/guns/exploding-bottles-255996
+    * Add the asset to your project, and drag a Broken Bottle Prefab to your scene. Rename the BrokenBottle to BeerBottle
+3. Inside the Bottle, change the name of all the subcomponents to p1, p2, p3 ... and so on
+4. Add a Box Collider to the Bottle
+5. Select all of the subcomponents and ensure there are Mesh Colliders on them
+    * Convex: Checked
+6. Ensure that each subcomponent also has a Rigidbody with Is Kinematic checked
+7. Create the beer bottle script (see past commits or watch Mike's Shooting At Bottles video)
+    * Add proper handling for when a bullet is hit in the Bullet script as well (Don't destroy the bullet!)
+8. Add the BeerBottle Script to the Bottle, and create the BeerBottle Tag (make sure to add it to the Bottle!)
+9. Drag p1, p2, p3 ... to the All Parts List for the Bottle
+10. Make a Prefab out of the bottle
+11. Can choose to make new material for the BeerBottle like in video, or simply keep the one that the asset came with, which I like.
+12. Test and have fun destroying the bottles!
 
 # References
 ---
@@ -124,3 +137,6 @@ https://www.youtube.com/watch?v=woXLV8cIe7s&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Advanced Shooting:**
 https://www.youtube.com/watch?v=xgOJwDSARmo&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=10
 **Bullet Impact Effect**
+https://www.youtube.com/watch?v=aeB3bNZd2X0&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=4
+**Shooting at Bottles**
+https://www.youtube.com/watch?v=0FGAuMDc2E8&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=12
