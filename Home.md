@@ -180,6 +180,25 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 15. In the Weapon script, trigger the sound to play when the weapon is fired!
 ![image](https://github.com/user-attachments/assets/d412afa7-174e-46b3-a308-6fb50594bdf4)
 
+## Reloading The Weapon
+---
+1. Add the following to the Weapon script
+![image](https://github.com/user-attachments/assets/ed5735d4-7a4d-432d-89d3-37230d52e029)
+2. Make the bullets left to be the magazine size on Awake (since the gun hasn't been fired yet)
+![image](https://github.com/user-attachments/assets/fed1043f-bc5b-4514-9314-c390043647a6)
+3. Decrement the amount of bullets left each time the weapon is fired (when FireWeapon is called)
+4. Add the following methods for reloading 
+![image](https://github.com/user-attachments/assets/558c67c9-e0c3-45bf-9b53-616150895532)
+5. Add the following to Update to allow manual reloading:
+![image](https://github.com/user-attachments/assets/f1ee0c02-bb09-47b6-94a7-705aec13fa81)
+6. Can also add this for automatic reloading if desired!
+![image](https://github.com/user-attachments/assets/cf41b27d-1a0e-4d86-bebf-75677a0dbb9c)
+7. We want UI for how many bullets we have left, so add the following to the weapon class and make sure to have the namespace TMPro: 
+![image](https://github.com/user-attachments/assets/3c6710e2-dea2-45a1-852c-45e88d5c57ef)
+8. Change the Update method to also update the UI (can do either approach)
+![image](https://github.com/user-attachments/assets/0827de3c-d419-4e10-9879-75ad50fac6a8)
+9.
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -212,3 +231,7 @@ https://www.youtube.com/watch?v=nbRQ_aiAwW8&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Weapon Sound, Muzzle & Animation**
 
 https://www.youtube.com/watch?v=HnTYYwVWBZg&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=7
+
+**Reloading the Weapon**
+
+https://www.youtube.com/watch?v=gGBcpElHbIc&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=9
