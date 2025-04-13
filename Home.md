@@ -129,6 +129,24 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 ---
 1. Download the following asset pack (free): https://assetstore.unity.com/packages/3d/props/guns/low-poly-weapons-vol-1-151980?aid=1011lu5No
     * Add the asset pack to your project
+2. Add the M1911 to the Scene, and Unpack the Prefab Completely
+    * Select all the subcomponents of the pistol and add the material from the asset pack to it so that it looks colored properly
+3. Drag the Pistol inside the Player component - move to right of camera to make it look like the pistol is in the right hand
+    * Change the scale of the Pistol as desired - I have mine at (3, 3, 2)
+4. Drag the BulletSpawn from the DummyWeapon to the Pistol component and adjust properly
+5. On the DummyWeapon, click the three dots on the Weapon script and click Copy Component
+    * On the Pistol, click the three dots again in the Inspector and click Paste Component as New (This copies the component with all the settings as before)
+6. Delete the DummyWeapon
+8. Add a Box Collider to the Pistol
+9. Change the scale of the bullet hole in the bullet class (see code changes or look up how to use hole.transform.localScale)
+10. Change the Weapon script on the pistol to have the following settings:
+![image](https://github.com/user-attachments/assets/8cf6eb83-1a10-4193-a25d-0741a397c054)
+11. Create a Prefab out of the Pistol by dragging it into the Prefab folder
+    * Since the weapon is now a prefab, it cannot recognize the PlayerCamera in the Weapon script (Instantiating the Weapon prefab potentially at runtime and need a better way to refer to the camera)
+12. Change the Weapon script by instead getting the main camera
+![image](https://github.com/user-attachments/assets/edde7b41-3b02-487c-b201-0f0f3832157c)
+13. Go to the BulletImpactStoneEffect and remove the impact debris particle system from ImpactDebris
+    * On the top level of the effect, copy the particle system from there, move it back to ImpactDebris, and then disable it (will enable again later, but for now it doesn't look good with that sandy effect on everything. Remember to delete the one you copied from at the top level.
 
 # References
 ---
@@ -154,3 +172,7 @@ https://www.youtube.com/watch?v=aeB3bNZd2X0&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Shooting at Bottles**
 
 https://www.youtube.com/watch?v=0FGAuMDc2E8&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=12
+
+**Weapon Models**
+
+https://www.youtube.com/watch?v=nbRQ_aiAwW8&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=6
