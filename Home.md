@@ -127,10 +127,8 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ## Weapon Models
 ---
-1. Download the following asset pack (free):
-
- https://assetstore.unity.com/packages/3d/props/guns/low-poly-weapons-vol-1-151980?aid=1011lu5No
-
+1. Download the following asset pack (free): https://assetstore.unity.com/packages/3d/props/guns/low-poly-weapons-vol-1-151980?aid=1011lu5No
+2. 
 
 # References
 ---
