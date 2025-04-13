@@ -195,10 +195,26 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 ![image](https://github.com/user-attachments/assets/cf41b27d-1a0e-4d86-bebf-75677a0dbb9c)
 7. We want UI for how many bullets we have left, so add the following to the weapon class and make sure to have the namespace TMPro: 
 ![image](https://github.com/user-attachments/assets/3c6710e2-dea2-45a1-852c-45e88d5c57ef)
-8. Change the Update method to also update the UI (can do either approach)
+8. Change the Update method to also update the UI (can do either approach, I personally don't like his method because then you need to worry about divide by 0 errors)
 ![image](https://github.com/user-attachments/assets/0827de3c-d419-4e10-9879-75ad50fac6a8)
-9.
-
+9. Change the Weapon script for the M1911 accordingly 
+![image](https://github.com/user-attachments/assets/f6e3d13c-b9f9-4e41-9217-99b0997c7321)
+10. Create a UI canvas and inside place a Text Mesh Pro
+    * Change the Canvas Scaler to us the Scale With Screen Size UI Scale Mode
+11. Click on the TMP and move it to the bottom right of the screen (or where you desire). Also click on the Rect Transform and anchor it to that same location
+12. Change the alignment so that the text is both horizontally and vertically centered
+13. Change the text to Bold if desired and make the default text 0/0
+14. Create an empty component named AmmoManager. This will be a Singleton to handle managing the ammo UI so that it can be done for a variety of weapons easily and consistently using one Ammo Display rather than many.
+    * Add the AmmoManager script, and make the necessary code changes to it and the weapon script based on the video or past commits to move the Ammo Display from the weapon script to the singleton.
+15. Drag the TMP to the Ammo Display field on the Ammo Manager script
+16. Make this change to the Update method of the Weapon script to prevent being able to shoot while having 0 bullets!
+![image](https://github.com/user-attachments/assets/5a632d5e-df23-41c6-8b49-c6065c2bf8fa)
+17. Import the reload and empty magazine sounds from Mike's video and place them in the sounds folder
+18. Create 2 new audio sources in the SoundManager script
+    * Add the audio clips to them and add them to the SoundManager script. Make sure to disable play on awake!
+19. Modify the weapon script to play these new sounds when the gun is empty and shooting, and when the player reloads. The duration of the sound corresponds to the time of the reload to match!
+20. Disable automatic reloading so you can hear the empty clicking sound! Very satisfying
+ 
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
