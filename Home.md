@@ -149,6 +149,9 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
     * On the top level of the effect, copy the particle system from there, move it back to ImpactDebris, and then disable it (will enable again later, but for now it doesn't look good with that sandy effect on everything. Remember to delete the one you copied from at the top level.
 14. Rename the top level effect to BulletImpactEffect and the lower to StoneImpactDebris, since in the future this will be used for different kinds of debris effects (glass, stone, wood, etc).
 
+## Weapon Sound, Muzzle & Animation
+
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -177,3 +180,7 @@ https://www.youtube.com/watch?v=0FGAuMDc2E8&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Weapon Models**
 
 https://www.youtube.com/watch?v=nbRQ_aiAwW8&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=6
+
+**Weapon Sound, Muzzle & Animation**
+
+https://www.youtube.com/watch?v=HnTYYwVWBZg&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=7
