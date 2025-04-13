@@ -213,7 +213,7 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 18. Create 2 new audio sources in the SoundManager script
     * Add the audio clips to them and add them to the SoundManager script. Make sure to disable play on awake!
 19. Modify the weapon script to play these new sounds when the gun is empty and shooting, and when the player reloads. The duration of the sound corresponds to the time of the reload to match!
-20. Disable automatic reloading so you can hear the empty clicking sound! Very satisfying
+20. Disable automatic reloading for now so you can hear the empty clicking sound better!
  
 # References
 ---
