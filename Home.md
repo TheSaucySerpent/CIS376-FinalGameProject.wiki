@@ -147,6 +147,7 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 ![image](https://github.com/user-attachments/assets/edde7b41-3b02-487c-b201-0f0f3832157c)
 13. Go to the BulletImpactStoneEffect and remove the impact debris particle system from ImpactDebris
     * On the top level of the effect, copy the particle system from there, move it back to ImpactDebris, and then disable it (will enable again later, but for now it doesn't look good with that sandy effect on everything. Remember to delete the one you copied from at the top level.
+14. Rename the top level effect to BulletImpactEffect and the lower to StoneImpactDebris, since in the future this will be used for different kinds of debris effects (glass, stone, wood, etc).
 
 # References
 ---
