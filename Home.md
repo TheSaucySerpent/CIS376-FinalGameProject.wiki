@@ -125,6 +125,11 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 11. Can choose to make new material for the BeerBottle like in video, or simply keep the one that the asset came with, which I like.
 12. Test and have fun destroying the bottles!
 
+## Weapon Models
+---
+
+
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
