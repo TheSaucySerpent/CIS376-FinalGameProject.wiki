@@ -150,7 +150,35 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 14. Rename the top level effect to BulletImpactEffect and the lower to StoneImpactDebris, since in the future this will be used for different kinds of debris effects (glass, stone, wood, etc).
 
 ## Weapon Sound, Muzzle & Animation
-
+1. Find the muzzle flash effect from the Unity Effects Pack and drag it into the scene
+    * Unpack it completely (so it doesn't affect actual Prefab)
+2. Drag the muzzle flash into the bullet spawn
+    * Set the position to be 0 to make the muzzle flash in the middle of the barrel / where the bullet spawn is
+    * Scale the muzzle effect to (2, 20, 20)
+    * Change the Max Particles to 500
+3. Activate the muzzle effect through the Weapon script when the Weapon is fired (see past commits or Mike's video - very simple line of code to play the effect)
+    * Drag the effect onto the script in the inspector
+4. Hit Ctrl + 6 to open the Animation window
+    * While selecting the Pistol, Create a new animation placed in a new folder named Animations, and call the file idle_M1911 (or the name of whatever gun you are making for clarity)
+5. Start recording a new animation, and click on the 30 frame mark. Enter a higher y position as desired to make the weapon sway up (notice it will create the start for you). Move the weapon then back down to the original spot at the 60 frame mark, and stop the recording
+6. Click the dropdown triangle on the Animation window. Click create a new clip, and name it recoil_M1911 (or the name of your gun)
+    * Click record, and at the 5 frame mark apply rotation to make the gun kick up and then back down (this may need some tweaking to look good)
+7. Open the Animator screen
+    * Make the idle animation the default, and then create a transition to and from recoil
+    * Make a new trigger parameter (on the left side) named RECOIL - needs to be the same for all weapons for consistency and triggering!
+    * Set the condition on the transition from idle to recoil to be the RECOIL parameter
+        * Disable Has Exit Time so that there is not a delay before returning back to idle after the recoil
+8. Implement the idle and recoil animations in the weapon script (see past commits or video)
+9. Click on the recoil animation in Unity and disable Loop Time
+10. In the animator, click on the idle animation and reduce the speed to make it look more natural (0.5 is what I used)
+11. Create an empty object named SoundManager and create an empty script on that with the same name. This is a Singleton like GlobalReferences but will be used to play the desired sounds. Make it according to the video or based on my past commits, but basically the general idea is to have an audio source and play it when the gun is fired. To do so, this needs to be public so that you can simply drag the desired audio source for the 1911 into the inspector.
+12. On the SoundManager, add an Audio Source
+13. Create a new Folder in Assets named Sounds
+14. Download a shooting sound of your choice (Mike's video has one for free in the description)
+    * Add this sound to the Sounds folder, drag it to the Audio Resource for the Audio Source, and then drag the Audio Source to the Script
+    * Disable Play on Awake so that the gunshot doesn't go off as soon as you start the game! This will scare you if you forget...
+15. In the Weapon script, trigger the sound to play when the weapon is fired!
+![image](https://github.com/user-attachments/assets/d412afa7-174e-46b3-a308-6fb50594bdf4)
 
 # References
 ---
