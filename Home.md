@@ -183,22 +183,38 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 ## Reloading The Weapon
 ---
 1. Add the following to the Weapon script
+
 ![image](https://github.com/user-attachments/assets/ed5735d4-7a4d-432d-89d3-37230d52e029)
+
 2. Make the bullets left to be the magazine size on Awake (since the gun hasn't been fired yet)
+
 ![image](https://github.com/user-attachments/assets/fed1043f-bc5b-4514-9314-c390043647a6)
+
 3. Decrement the amount of bullets left each time the weapon is fired (when FireWeapon is called)
 4. Add the following methods for reloading 
+
 ![image](https://github.com/user-attachments/assets/558c67c9-e0c3-45bf-9b53-616150895532)
+
 5. Add the following to Update to allow manual reloading:
+
 ![image](https://github.com/user-attachments/assets/f1ee0c02-bb09-47b6-94a7-705aec13fa81)
+
 6. Can also add this for automatic reloading if desired!
+
 ![image](https://github.com/user-attachments/assets/cf41b27d-1a0e-4d86-bebf-75677a0dbb9c)
+
 7. We want UI for how many bullets we have left, so add the following to the weapon class and make sure to have the namespace TMPro: 
+
 ![image](https://github.com/user-attachments/assets/3c6710e2-dea2-45a1-852c-45e88d5c57ef)
+
 8. Change the Update method to also update the UI (can do either approach, I personally don't like his method because then you need to worry about divide by 0 errors)
+
 ![image](https://github.com/user-attachments/assets/0827de3c-d419-4e10-9879-75ad50fac6a8)
+
 9. Change the Weapon script for the M1911 accordingly 
+
 ![image](https://github.com/user-attachments/assets/f6e3d13c-b9f9-4e41-9217-99b0997c7321)
+
 10. Create a UI canvas and inside place a Text Mesh Pro
     * Change the Canvas Scaler to us the Scale With Screen Size UI Scale Mode
 11. Click on the TMP and move it to the bottom right of the screen (or where you desire). Also click on the Rect Transform and anchor it to that same location
@@ -208,7 +224,9 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
     * Add the AmmoManager script, and make the necessary code changes to it and the weapon script based on the video or past commits to move the Ammo Display from the weapon script to the singleton.
 15. Drag the TMP to the Ammo Display field on the Ammo Manager script
 16. Make this change to the Update method of the Weapon script to prevent being able to shoot while having 0 bullets!
+
 ![image](https://github.com/user-attachments/assets/5a632d5e-df23-41c6-8b49-c6065c2bf8fa)
+
 17. Import the reload and empty magazine sounds from Mike's video and place them in the sounds folder
 18. Create 2 new audio sources in the SoundManager script
     * Add the audio clips to them and add them to the SoundManager script. Make sure to disable play on awake!
