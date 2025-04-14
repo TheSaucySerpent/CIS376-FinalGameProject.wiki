@@ -232,6 +232,33 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
     * Add the audio clips to them and add them to the SoundManager script. Make sure to disable play on awake!
 19. Modify the weapon script to play these new sounds when the gun is empty and shooting, and when the player reloads. The duration of the sound corresponds to the time of the reload to match!
 20. Disable automatic reloading for now so you can hear the empty clicking sound better!
+
+## Adding a New WeaponSpawn, and move the M1911 into it
+---
+1. Create an empty object in the Player object called WeaponSpawn. Drag the M1911 into it.
+2. From the weapons pack you are using, drag an assault rifle into the WeaponSpawn object. Make sure you fix the textures if needed.
+3. Unpack the prefab completely and name it as desired
+4. Move the weapon to look the way you want when you equip it (you can toggle the active state of the pistol to see without the pistol in the way)
+5. Copy the BulletSpawn into the assault rifle
+    * Position it at the tip of the assault rifle
+6. Add the Weapon script to the weapon
+7. Add an Animator to the weapon. Create the idle animation for it the same way as the pistol.
+8. Make sure there is a Box Collider on your gun
+9. Create the recoil animation for the assault rifle. This should be very quick (around 10 frames), and instead of rotating up like the pistol should kick back towards the player.
+10. Create the reload animation for the assault rifle. To do this, at the 30th frame make the magazine go down a little, then at the 31 frame deactivate it, and reactivate it at the 35th, then at the 60th frame, have it go back to the original position. This will mimic a reloading animation where the old magazine is dropped and a new one is inserted.
+11. Duplicate the animator or the pistol for the assault rifle
+    * Drag it to the Animator Controller on the assault rifle
+12. In the animator, drag the appropriate animations to the Motion slots for the assault rifle
+13. Drag the reload animation into the animator window
+14. Create a new trigger named RELOAD
+15. Create a transition from idle to reload and from reload back to idle
+    * On the transition from reload back to idle, set the exit time to 0
+    * On the transition from idle to reload, fully disable exit time, set the transition duration to 0, and add the RELOAD trigger condition
+16. Change the settings for the Weapon script for your weapon as you see fit.
+
+![image](https://github.com/user-attachments/assets/9c1096c5-dc1f-4e9e-ad34-3e399af54325)
+
+
  
 # References
 ---
