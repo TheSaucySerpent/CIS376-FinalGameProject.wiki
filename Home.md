@@ -318,7 +318,27 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ![image](https://github.com/user-attachments/assets/971164ac-d41b-4363-a88e-90595ea7ea3a)
 
-10. 
+10. Add the Quick Outline asset pack from the Unity Store to your assets & import it into the project
+11. Add the Outline script from the package to the weapon. The weapon should now be outlined all the time, but we only want it to be outlined when we look at it. To do this, disable the script. We will reenable it manually inside the code.
+12. Add the following to the InteractionManager script
+
+![image](https://github.com/user-attachments/assets/3081fe32-c641-46e9-b9c1-ea9479380057)
+
+![image](https://github.com/user-attachments/assets/c0d42a73-8d89-41ee-9d81-3631da890486)
+
+13. If you've been testing the game up to this point, you've probably noticed that even though the weapon is not in your hand, you can still shoot and reload it as if it was! Add the following to the Weapon Script (and then put everything in the Update method in a conditional based on this):
+
+![image](https://github.com/user-attachments/assets/64abb882-5219-4400-af7f-06dcf5ed637c)
+
+14. Create another Singleton named WeaponManager and add the following:
+
+![image](https://github.com/user-attachments/assets/37d2a498-9d8c-449f-b535-8a3c99334bff)
+
+15. Add the following to the Weapon Script:
+
+![image](https://github.com/user-attachments/assets/cd884ed4-5f26-4d9a-95fc-f591e3d9175c)
+
+Video Progress 15:00 min
 
 # References
 ---
