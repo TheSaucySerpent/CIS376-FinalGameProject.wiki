@@ -301,6 +301,10 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 28. Test and create a prefab out of your assault rifle. Congrats, you now have another weapon!
 
+## Picking Up & Switching Weapons
+---
+1. 
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -337,3 +341,8 @@ https://www.youtube.com/watch?v=HnTYYwVWBZg&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Reloading the Weapon**
 
 https://www.youtube.com/watch?v=gGBcpElHbIc&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=9
+
+**Picking Up and Switching Weapons**
+
+https://www.youtube.com/watch?v=5Q850HGytkQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=10
+
