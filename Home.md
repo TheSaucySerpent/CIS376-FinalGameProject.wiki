@@ -258,9 +258,49 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ![image](https://github.com/user-attachments/assets/9c1096c5-dc1f-4e9e-ad34-3e399af54325)
 
-Video progress: 9:52
+17. Trigger the reload animation in the reload method. Don't worry, this will not crash your game with the pistol, it will simply throw a warning saying that the trigger doesn't yet exist for it!
 
+![image](https://github.com/user-attachments/assets/7025cbe2-3cdb-47eb-a4ca-1c70de328155)
  
+18. Add the following code for being able to tell which gun the weapon script is on. This will be used for playing weapon specific sound effects.
+
+![image](https://github.com/user-attachments/assets/090d1030-e0b3-4f07-898b-0b0d2946ad64)
+
+19. Add the following code to the SoundManager script for playing the appropriate sounds when shooting or reloading
+
+![image](https://github.com/user-attachments/assets/6ef0c893-351d-4877-b277-51bc3073ac4d)
+
+![image](https://github.com/user-attachments/assets/787a7297-13fc-4dc0-817f-d13a3c51826e)
+
+20. Change the weapon script to instead call the above methods rather than hardcoding the sound to the M1911 sounds
+
+21. Create the audio source variables for the shooting and reloading of the assault rifle, and call them accordingly in the previously created methods.
+
+22. Download the assault rifle shooting and reload sounds from Mike's video, and add them to the audio sources
+
+23. Drag the audio sources to the appropriate variables in the AudioManager script
+    * Now things are working, but there's one big issue: the sound of the next shot will immediately cancel the previous one! We want it to complete before going to the next one. This is the main issue with playing multiple sounds on the same channel (which will be fixed later)
+
+24. To fix the audio issue, we will use PlayOneShot(), which needs an AudioClip to use in order to only play the sound once at a time. Make the following code changes (note that even though the pistol doesn't need this because it is single shot, we do so for consistency):
+
+![image](https://github.com/user-attachments/assets/d806f407-4f98-4f67-aefe-39e32c850b43)
+
+![image](https://github.com/user-attachments/assets/b5584129-59a3-429f-baac-9e9a3aa95759)
+
+25. It's inefficient to play the sounds that will never happen at the same time (shooting pistol and assault rifle) on different channels. Make the following code changes to instead only play on one channel (rename pistol shot channel to ShootingChannel and delete other variables and move things around as shown. Can look at past commits or tutorial video on Mike's page):
+
+![image](https://github.com/user-attachments/assets/3e7407d8-b5cb-4b17-96e0-b59443baca38)
+
+26. Now you can use the same channel for the shooting (can do the same process with the reloading if desired!):
+
+![image](https://github.com/user-attachments/assets/88aef3f7-ee65-450f-a521-4f92cabae227)
+
+27. Delete all the audio sources on AudioManager
+    * Create an empty audio source and drag it to the script for the ShootingChannel
+    * Adjust the rest of your script as needed depending upon if you moved everything to one channel or kept things separate. I personally decided to move everything to one channel because it seemed cleaner.
+
+28. Test and create a prefab out of your assault rifle. Congrats, you now have another weapon!
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
