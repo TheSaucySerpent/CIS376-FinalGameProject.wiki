@@ -303,7 +303,22 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ## Picking Up & Switching Weapons
 ---
-1. 
+1. We are going to be following the approach that Call of Duty, Battlefield, etc follow where you can only carry 2 weapons: a main and a side weapon. To do this, create two empty objects in WeaponSpawn named WeaponSlot_1 and WeaponSlot_2
+2. Make sure that your weapons are saved to their prefabs. To do this, click on the overrides tab for the prefab on each weapon in the scene and make sure all the changes are applied to the prefab. Now that they are saved, you can delete them from your scene!
+3. Drag the weapon you want the player to pick up into your scene. Position it as desired.
+4. Since the position of the weapon in the scene is different than when the player is holding it, we need some way to save the desired position when the player picks up the weapon to make it look natural. To fix this, add the following to the Weapon script:
+
+![image](https://github.com/user-attachments/assets/09aa10c4-7174-49a4-85ab-9ed90566bca1)
+
+5. Copy the prefab values for position and rotation into the appropriate Vector3 (do this directly on the Prefab!)
+6. If you want to be able to reuse the ground weapon position, you can make a new prefab out of that as well and then safely delete the original prefab.
+7. On this prefab, disable the animator component so that it is not moving while on the ground
+8. To pick up weapons, we need some sort of interaction/selection manager. Create an empty object called InteractionManager and a script with the same name. Make InteractionManager a singleton in the same way as previous singleton scripts.
+9. Add the following update code to print a message whenever a gun is hit with a raycast (you should now see this message printed when you look at the weapon)
+
+![image](https://github.com/user-attachments/assets/971164ac-d41b-4363-a88e-90595ea7ea3a)
+
+10. 
 
 # References
 ---
