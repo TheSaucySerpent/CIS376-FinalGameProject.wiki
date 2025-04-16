@@ -338,7 +338,20 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ![image](https://github.com/user-attachments/assets/cd884ed4-5f26-4d9a-95fc-f591e3d9175c)
 
-Video Progress 15:00 min
+16. Instead of destroying the weapon, we want it to move it to be a child of 1 of the 2 weapon slots. To do this, modify WeaponManager as shown:
+
+![image](https://github.com/user-attachments/assets/38437598-cbf8-4a2d-b77a-23d8426fa97d)
+
+17. In Unity, drag the two weapon slots to the weaponSlots list
+
+18. Add the following to tell which slot is active:
+
+![image](https://github.com/user-attachments/assets/d42738d4-0550-4bbf-8da6-822205db3c65)
+
+![image](https://github.com/user-attachments/assets/cb3efa24-0494-4de5-82e3-05017f25b328)
+
+![image](https://github.com/user-attachments/assets/e3ac4dac-7699-4e2c-a744-448b652e72a5)
+
 
 # References
 ---
