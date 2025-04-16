@@ -350,8 +350,57 @@ Note: If you get Post Processing errors (Credit to Mike's Code)
 
 ![image](https://github.com/user-attachments/assets/cb3efa24-0494-4de5-82e3-05017f25b328)
 
-![image](https://github.com/user-attachments/assets/e3ac4dac-7699-4e2c-a744-448b652e72a5)
+![image](https://github.com/user-attachments/assets/0aa64512-4c5e-4ab1-804d-fa72d5c7d267)
 
+19. Now we want to pick up the weapon and put it in the proper weapon slot:
+
+![image](https://github.com/user-attachments/assets/0cf88f98-75e8-42b5-adad-d518bd40f0cd)
+
+20. We want to handle the case where we already have a weapon and attempt to equip it. To do this, make the following code changes:
+
+![image](https://github.com/user-attachments/assets/a820ef68-51ea-41ee-ad31-f5cae2c8e628)
+
+![image](https://github.com/user-attachments/assets/aceaba36-23cf-41e1-a500-96299a8469f4)
+
+21. Test that the previous code changes work by duplicating the pistol and switching between them! We will tweak the assault rifle later to ensure it works, but for now this is a simple way to test things. If you test it you'll notice that the picked up weapon still has the outline, which looks weird and is causing the muzzle flash to also behave strangely since it gets outlined as well. To Fix this, make the following change to Update in the InteractionManager script (under the comment, where we chick if the weapon is already active):
+
+![image](https://github.com/user-attachments/assets/1143e09f-5e8f-4e28-8642-fd0f72a89aa0)
+
+22. Next, we want to be able to switch weapons and carry more than one. To do this, add the following method to WeaponManager
+
+![image](https://github.com/user-attachments/assets/a7d0b8e2-58ea-47dc-8492-ba532c558ed4)
+
+23. Add the following to the Update method as well to allow for weapon switching by pressing 1 or 2
+
+![image](https://github.com/user-attachments/assets/de9c99ec-321d-470f-8ef8-94e41d049eee)
+
+24. Now we want to fix the WeaponManager so that it enables the animation of the weapon when it is picked up. To do this, add the following to the end of the AddWeaponIntoActiveSlot method (it will show as an error, but continue to next step and I will explain):
+
+![image](https://github.com/user-attachments/assets/e74a3307-9ada-4efc-b40d-082559a4f315)
+
+25. The reason for an error in the previous step is because the reference to the animator in the Weapon script is private:
+
+![image](https://github.com/user-attachments/assets/9ae78ea3-c7b2-497c-a000-410b02fce4f8)
+
+To fix this, we need to change that. However, we also don't want it to be public, because then it could be changed in the Unity inspector, which we don't want. We simply want to be able to refer to this reference in other scripts. Luckily, there is an easy way to do this, and that is by declaring it as an internal variable:
+
+![image](https://github.com/user-attachments/assets/0fd14915-fbff-4fdb-9f22-b38381729124)
+
+The error should now from the previous step should now disappear!
+
+26. Add this to the DropCurrentWeapon to ensure the weapon's animations are disabled again when you drop the weapon!
+
+![image](https://github.com/user-attachments/assets/4ac6b723-626e-4b21-8196-630272b08839)
+
+27. Now that animations are enabled, you're going to notice that you're getting weird behavior whenever you shoot or reload the weapon. This is because the animations are based on the original values of the transformation matrix, causing the weapon to move to a strange and undesirable position/orientation. First, delete the extra pistol that you added previously for testing. Then, change the animations through the animation tab so that they use their spawn position/rotation values rather than the current position/rotation of the weapon. Move the weapon back to the root of the scene and now the animations should look correct. Make sure you apply these overrides to the Prefab so that it applies the changes you made to all pistols you use, not just the one you have in your scene!
+
+29. Add the assault rifle to your scene. Set the Spawn Position and Spawn Rotation, disable the Animator, and add the Outline script (make sure this is disabled as well).
+
+30. The last thing we need to do is fix the animations for this weapon as well. Repeat the same process as above for the assault rifle, and apply the override changes to the prefab!
+
+31. Mike informed me through his video of a bug that can occur if you switch weapons too fast with ones on the ground, causing the weapon to be outlined even in your hand. To fix it, simply making the following code change to the Weapon script's Update method:
+
+![image](https://github.com/user-attachments/assets/0761419c-b7f6-4a7c-9eba-6f330dc6d658)
 
 # References
 ---
