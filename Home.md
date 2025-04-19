@@ -543,7 +543,18 @@ public void Update() {
 22. Set the default text for MagazineAmmo, TotalAmmo, TacticalAmount, and LethalAmount to 0. Make sure all the text uses the default font or one that works rather than being blocky!
 
 23. Make the text for TotalAmmo more grey/transparent to make the user visually prioritize the active ammo count and provide a nice contrast between them. 
-24. EDIT - FIX gun spawning when instantiated!!
+
+EDIT: I think Mike may have done the weapon and ammo sprites the wrong way. If you drag the whole prefab they will be instantiated in the game world and able to be seen not just on your screen, but in a physical location in the world. Since this is not what we want, I did a little bit of digging and found a commenter who fixed the issue by copying just the sprite to the Resources folder rather than the whole prefab. Do this for everything that was in Resources using CTRL+C & CTRL-V with the prefabs in the icon pack. You want the flat sprite images, not the angled looking prefabs:
+
+![image](https://github.com/user-attachments/assets/5c6234b7-81dd-47d8-b836-b916b06e1d09)
+
+Then, change all areas where we load a sprite to return the loaded sprite rather than instantiating a GameObject:
+
+![image](https://github.com/user-attachments/assets/460c3ff2-57a0-4856-a3c8-e9068ace73d8)
+
+![image](https://github.com/user-attachments/assets/4be57375-3857-47d6-9a1d-3eaaabe20cd7)
+
+You should no longer see the sprites get added to the GameWorld with these changes. I'm not sure why Mike did it the way he did, but this way seems to be better.
 
 # References
 ---
