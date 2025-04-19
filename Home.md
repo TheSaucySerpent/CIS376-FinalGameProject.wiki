@@ -402,6 +402,35 @@ The error should now from the previous step should now disappear!
 
 ![image](https://github.com/user-attachments/assets/0761419c-b7f6-4a7c-9eba-6f330dc6d658)
 
+## Fixing Weapon Clipping & Adding Basic UI
+
+1. Inside the Player --> Main Camera, create another camera named WeaponRenderCamera
+    * Add this camera to Main Camera's stack
+
+2. Create a new layer named WeaponRender
+
+3. Change WeaponSpawn, and both weapon Prefabs to the WeaponRender layer
+
+4. Inside the main camera --> Rendering, remove the culling mask for the WeaponRender layer
+
+5. On the WeaponRenderCamera, select nothing for the culling mask except the WeaponRender layer
+    * In projection, change the Near Clipping to 0.1
+    * Delete the Audio Listener since we already have one on the main camera
+    * Change the Render Type for the camera to be an overlay
+
+6. Delete the text representing the ammo count of the weapon from the canvas
+
+7. Download the following zip file for the [WeaponUI](https://drive.google.com/file/d/1EydgSU-moIAvOwXjG9b9aQpI3J155OXi/view)
+
+8. Go to assets --> import package --> custom package and select the package from the unzipped folder. You should now see it inside the assets folder.
+    * Drag the weapon panel onto the canvas in the right hand corner
+    * anchor the weapon panel to the bottom right corner
+
+9. Download and add the [FPS Icons Pack](https://assetstore.unity.com/packages/2d/gui/icons/fps-icons-pack-45240?aid=1011lu5No) to the project.
+
+10. Download the [Transparent Sprite](https://drive.google.com/file/d/13BOsytF2tgYPXOMAO5rjyLis8CFVZJM0/view) and add it to Assets-->Art
+
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -442,4 +471,9 @@ https://www.youtube.com/watch?v=gGBcpElHbIc&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Picking Up and Switching Weapons**
 
 https://www.youtube.com/watch?v=5Q850HGytkQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=10
+
+**Fixing Weapong Clipping & Adding Basic UI**
+
+https://www.youtube.com/watch?v=ccEKFQ6p0L4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=11
+
 
