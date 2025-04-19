@@ -556,6 +556,10 @@ Then, change all areas where we load a sprite to return the loaded sprite rather
 
 You should no longer see the sprites get added to the GameWorld with these changes. I'm not sure why Mike did it the way he did, but this way seems to be better.
 
+## Picking Up Ammo
+
+1.
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -600,5 +604,10 @@ https://www.youtube.com/watch?v=5Q850HGytkQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Fixing Weapong Clipping & Adding Basic UI**
 
 https://www.youtube.com/watch?v=ccEKFQ6p0L4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=11
+
+**Picking Up Ammo**
+
+https://www.youtube.com/watch?v=p0xzU-l4NDQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=12
+
 
 
