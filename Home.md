@@ -430,6 +430,7 @@ The error should now from the previous step should now disappear!
 
 10. Download the [Transparent Sprite](https://drive.google.com/file/d/13BOsytF2tgYPXOMAO5rjyLis8CFVZJM0/view) and add it to Assets-->Art
     * Change the texture type to be a sprint and make sure alpha is transparent is checked
+    * Change the Sprite Mode to single
 
 11. Rename AmmoManager to HUDManager, since it will be doing more than just updating the ammo
     * Remove the AmmoManager script and create a new one named HUDManager
@@ -521,6 +522,27 @@ public void Update() {
 ```
 
 18. Create a folder named Resources inside the Assets folder
+
+19. Open the FPS icons pack and drag the desired gun & bullet images into the scene.
+    * Drag these from the scene into the Resources folder
+    * Delete the images from the scene
+    * Rename the images in the folder according to what you called them in the script
+
+20. Drag the transparent sprite onto the Source Image for AmmoType, ActiveWeapon, an InactiveWeapon
+    * Make sure Image Type is Simple and Preserve Aspect is checked
+    * Notice the InactiveWeapon has a grey colored applied to it to make it dim compared to the ActiveWeapon
+
+21. Add the following to the HudManager script, and drag the transparent image to this field in the inspector
+
+![image](https://github.com/user-attachments/assets/00799401-88bb-4ee5-8877-2a5f26ad9a1c)
+
+21. Make the following changes to the else in update to set the sprites to this transparent sprite:
+
+![image](https://github.com/user-attachments/assets/f2b74a3e-b5c1-4218-b43b-34de828c8f5f)
+
+22. Set the default text for MagazineAmmo, TotalAmmo, TacticalAmount, and LethalAmount to 0. Make sure all the text uses the default font or one that works rather than being blocky!
+
+23. Make the text for TotalAmmo more grey/transparent to make the user visually prioritize the active ammo count and provide a nice contrast between them. 
 
 # References
 ---
