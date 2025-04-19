@@ -543,6 +543,7 @@ public void Update() {
 22. Set the default text for MagazineAmmo, TotalAmmo, TacticalAmount, and LethalAmount to 0. Make sure all the text uses the default font or one that works rather than being blocky!
 
 23. Make the text for TotalAmmo more grey/transparent to make the user visually prioritize the active ammo count and provide a nice contrast between them. 
+24. EDIT - FIX gun spawning when instantiated!!
 
 # References
 ---
