@@ -429,7 +429,98 @@ The error should now from the previous step should now disappear!
 9. Download and add the [FPS Icons Pack](https://assetstore.unity.com/packages/2d/gui/icons/fps-icons-pack-45240?aid=1011lu5No) to the project.
 
 10. Download the [Transparent Sprite](https://drive.google.com/file/d/13BOsytF2tgYPXOMAO5rjyLis8CFVZJM0/view) and add it to Assets-->Art
+    * Change the texture type to be a sprint and make sure alpha is transparent is checked
 
+11. Rename AmmoManager to HUDManager, since it will be doing more than just updating the ammo
+    * Remove the AmmoManager script and create a new one named HUDManager
+    * Delete the AmmoManager script
+
+12. Make HUDManager into a Singleton
+
+13. Change the font type of the TotalAmmmo and MagazineAmmo to the default, since the imported one is blocky
+
+14. Add the following references to the different components of the WeaponPanel
+
+![image](https://github.com/user-attachments/assets/4e8cb67d-1f61-4029-a732-e21873c2b128)
+
+15. You should now be seeing the following error in Unity: 
+
+![image](https://github.com/user-attachments/assets/cf9ce94a-42e0-4b43-931c-a0f258997601)
+
+To fix this, delete the following from the Weapon script:
+
+![image](https://github.com/user-attachments/assets/7db69d33-1b10-4fad-9d42-556cf8323cf1)
+
+16. Drag the proper components of the WeaponPanel to the HUDManager script: 
+
+![image](https://github.com/user-attachments/assets/c78ce065-5269-45f5-b2ad-7efb2df8db4e)
+
+17. Create the following methods inside HUDManager:
+
+```C#
+public void Update() {
+    Weapon activeWeapon = WeaponManager.Instance.activeWeaponSlot.GetComponentInChildren<Weapon>();
+    Weapon inactiveWeapon = GetInactiveWeaponSlot().GetComponentInChildren<Weapon>();
+
+    if (activeWeapon) {
+        // set the bullets left and total ammo accordinly
+        magazineAmmoUI.text = $"{activeWeapon.bulletsLeft}";
+        totalAmmoUI.text = $"{activeWeapon.magazineSize}";
+
+        // set the ammo type sprite
+        Weapon.WeaponModel model = activeWeapon.thisWeaponModel;
+        ammoTypeUI.sprite = GetAmmoSprite(model);
+
+        activeWeaponUI.sprite = GetWeaponSprite(model);
+
+        if (inactiveWeapon) {
+            inactiveWeaponUI.sprite = GetWeaponSprite(inactiveWeapon.thisWeaponModel);
+        }
+    }
+    else {
+        magazineAmmoUI.text = "";
+        totalAmmoUI.text = "";
+    }
+  }
+
+  private Sprite GetWeaponSprite(Weapon.WeaponModel model) {
+    // instantiate the proper weapon sprite
+    switch (model) {
+        case Weapon.WeaponModel.PistolM1911:
+            return Instantiate(Resources.Load<GameObject>("PistolM1911")).GetComponent<SpriteRenderer>().sprite;
+        case Weapon.WeaponModel.RifleM4_8:
+            return Instantiate(Resources.Load<GameObject>("RifleM4_8")).GetComponent<SpriteRenderer>().sprite;
+        default:
+            return null;
+    }
+  }
+
+  private Sprite GetAmmoSprite(Weapon.WeaponModel model) {
+    // instantiate the proper ammo sprite
+    switch (model) {
+        case Weapon.WeaponModel.PistolM1911:
+            return Instantiate(Resources.Load<GameObject>("Pistol_Ammo")).GetComponent<SpriteRenderer>().sprite;
+        case Weapon.WeaponModel.RifleM4_8:
+            return Instantiate(Resources.Load<GameObject>("Rifle_Ammo")).GetComponent<SpriteRenderer>().sprite;
+        default:
+            return null;
+    }
+  }
+
+  private GameObject GetInactiveWeaponSlot() {
+    // loop through all weapon slots (2) and return the inactive weapon slot
+    foreach (GameObject weaponSlot in WeaponManager.Instance.weaponSlots) {
+        if (weaponSlot != WeaponManager.Instance.activeWeaponSlot) {
+            return weaponSlot;
+        }
+    }
+    // this will never happen, but something needs to be returned
+    return null;
+  }
+}
+```
+
+18. Create a folder named Resources inside the Assets folder
 
 # References
 ---
