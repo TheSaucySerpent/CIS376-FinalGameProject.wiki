@@ -1054,6 +1054,228 @@ Also implement the `Update()` method:
 
 ![image](https://github.com/user-attachments/assets/7ac39ae7-bceb-494f-8e2e-9655faa51da7)
 
+26. Mike starts doing throwable logic, but since I skipped that video for now it will not be covered here. Watch his video at 15:00 if you want to see how to do it.
+
+27. Rename the Zombie script to Enemy. Make sure you also create a tag called Enemy and use that instead. Basically everywhere you previously referred to Zombie change to Enemy, since the stuff we did is general to all enemies, not just Zombies.
+
+## Enemies: State Machine
+
+1. Rename the Zombie Idle Animation to be Idle_State and the Walking Animation to Patrolling_State
+2. Create Empty States named Chase_State and Attack_State
+3. Make the following transitions between Idle_State, Patrolling_State, Chase_State, and Attack_State:
+
+![image](https://github.com/user-attachments/assets/a350bb7f-b813-48f5-88ac-62a09683eb40)
+
+4. Disable Exit Time for all the transitions and the Transition Duration to 0.2 (for the transitions we just made)
+
+5. Create 2 new booleans named `isChasing` and `isAttacking`. Rename `isWalking` to `isPatrolling`
+
+6. Set the conditions for these transitions accordingly using the booleans we just created.
+
+7. Go into the Zombie folder and add the Zombie Run for the Chase_State and Zombie Attack for the Attack_State (for the Motion field)
+
+8. Increase the speed of the Zombie Attack animation to 2
+
+9. For each state create a new script named after the state it is on (Idle_State --> ZombieIdleState, for example) Do this for the idle, patrolling, chase, and attack states.
+
+10. In `ZombieIdleState`, uncomment the the `OnStateEnter`, `OnStateUpdate`, and `OnStateExit` methods. Delete the rest.
+    * Open the other state scripts and do the same thing
+
+These scripts are best understood by reading through them. Here they are:
+
+11. `ZombieIdleState`
+
+```C#
+using UnityEngine;
+
+public class ZombieIdleState : StateMachineBehaviour
+{
+    float timer;
+    public float idleTime = 0;
+
+    // reference to the player
+    Transform player;
+
+    // how far the zombie can see the player
+    public float detectionAreaRadius = 18f;
+
+    // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
+    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // reset timer
+       timer = 0;
+
+       // get reference to the player
+       player = GameObject.FindGameObjectWithTag("Player").transform;
+
+    }
+
+    // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
+    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+        // increase the timer
+        timer += Time.deltaTime;
+
+        // start patrolling if we've been idle for long enough
+        if (timer > idleTime) 
+        {
+            animator.SetBool("isPatrolling", true);
+        }
+
+        // Is the player inside the detection area? Chase them!
+        float distanceFromPlayer = Vector3.Distance(player.position, animator.transform.position);
+        if (distanceFromPlayer < detectionAreaRadius)
+        {
+            animator.SetBool("isChasing", true);
+        }
+    }
+}
+```
+
+12. `ZombiePatrollingState`
+
+```C#
+using System.Collections.Generic;
+using System.Numerics;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.AI;
+using Vector3 = UnityEngine.Vector3;
+
+public class ZombiePatrollingState : StateMachineBehaviour
+{
+    float timer;
+    public float patrollingTime = 10f;
+
+    // reference to the player and zombie agent
+    Transform player;
+    NavMeshAgent agent;
+
+    public float detectionAreaRadius = 18f; // same as ZombieIdleState
+    public float patrolSpeed = 2f; // speed the zombie will patrol at
+
+    // waypoints for the zombie to patrol between
+    List<Transform> waypointList = new List<Transform>();
+
+
+    // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
+    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // initialize the player and agent
+       player = GameObject.FindGameObjectWithTag("Player").transform;
+       agent = animator.GetComponent<NavMeshAgent>();
+
+       // set agent speed to patrol speed
+       agent.speed = patrolSpeed;
+       timer = 0; // reset timer
+
+       // get all waypoints and move to the first one
+       GameObject waypointCluster = GameObject.FindGameObjectWithTag("Waypoints");
+       foreach (Transform t in waypointCluster.transform)
+       {
+           waypointList.Add(t);
+       }
+       Vector3 nextPosition = waypointList[Random.Range(0, waypointList.Count)].position;
+       agent.SetDestination(nextPosition);
+    }
+
+    // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
+    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // did the zombie reach the waypoint? Go to another one
+       if (agent.remainingDistance < agent.stoppingDistance)
+       {
+        agent.SetDestination(waypointList[Random.Range(0, waypointList.Count)].position);
+       }
+
+       // are we dont patrolling? Go back to idle
+       timer += Time.deltaTime;
+       if (timer > patrollingTime)
+       {
+        animator.SetBool("isPatrolling", false);
+       }
+
+       // Is the player inside the detection area? Chase them!
+       float distanceFromPlayer = Vector3.Distance(player.position, animator.transform.position);
+       if (distanceFromPlayer < detectionAreaRadius)
+       {
+        animator.SetBool("isChasing", true);
+       }
+    }
+
+    // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
+    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // stop the agent
+       agent.SetDestination(agent.transform.position);
+    }
+}
+```
+
+13. `ZombieChaseState`
+
+```C#
+using UnityEngine;
+using UnityEngine.AI;
+
+public class ZombieChaseState : StateMachineBehaviour
+{
+    // reference to the player and zombie agent
+    Transform player;
+    NavMeshAgent agent;
+
+    public float chaseSpeed = 6f; // speed the zombie will chase at
+    public float stopChasingDistance = 21; // how close the zombie will get before it stops chasing
+    public float attackingDistance = 2.5f; // how close the zombie will get before it attacks
+
+
+    // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
+    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // initialize the player and agent
+       player = GameObject.FindGameObjectWithTag("Player").transform;
+       agent = animator.GetComponent<NavMeshAgent>();
+       
+       agent.speed = chaseSpeed; // the speed of the zombie when chasing
+    }
+
+    // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
+    override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // the player is our destination
+       agent.SetDestination(player.position);
+       animator.transform.LookAt(player); // look at the player when chasing
+
+       // the distance of the zombie from the player
+       float distanceFromPlayer = Vector3.Distance(player.position, animator.transform.position);
+       
+       // should we stop chasing?
+       if (distanceFromPlayer > stopChasingDistance)
+       {
+        animator.SetBool("isChasing", false);
+       }
+
+       // should we start attacking?
+       if (distanceFromPlayer < attackingDistance)
+       {
+        animator.SetBool("isAttacking", true);
+       }
+    }
+
+    // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
+    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+       // stop the agent from moving
+       agent.SetDestination(agent.transform.position);
+    }
+}
+```
+
+14. `ZombieAttackState`
+
+```C#
+```
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -1115,5 +1337,8 @@ https://www.youtube.com/watch?v=Mcs7Ykxe6Ko&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 
 https://www.youtube.com/watch?v=jw-7m6dIPt4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=17
 
+**Enemies: State Machine**
+
+https://www.youtube.com/watch?v=qE2IAsU_mKg&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=18
 
 
