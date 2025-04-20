@@ -1445,6 +1445,7 @@ Now different Zombies can deal different amounts of damage! For now my Zombie ju
 30. Now drag the ZombieHand object to the appropriate place in the Zombie script:
 
 ![image](https://github.com/user-attachments/assets/930cfbcb-9d3d-4846-9c95-21773cd7ead5)
+31. It looks like he wound up moving the Player script back on the actual Player rather than the Body. I like this better anyways, so I removed the one on Body. It seems like it works on Player far better than on the Body.
 
 # References
 ---
