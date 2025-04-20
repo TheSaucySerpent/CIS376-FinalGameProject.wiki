@@ -1020,8 +1020,8 @@ Also implement the `Update()` method:
     * Drag the Zombie Idle animation in
 
 19. Drag the Walking animation in, and create a transition between Zombie Idle and Walking
-    * Make the condition for Zombie Idle --> Walking be a boolean named `isMoving` (from the script!)
-    * Do the same with the transition the other way but change the condition to `isMoving` being false
+    * Make the condition for Zombie Idle --> Walking be a boolean named `isWalking` (from the script!)
+    * Do the same with the transition the other way but change the condition to `isWalking` being false
     * Uncheck Has Exit Time for both transitions
     * Set the transition duration from Zombie Idle to Walking to be 0.2, and uncheck Fixed Duration
     * Set the transition duration from Walking to Zombie Idle to be 0.1, and uncheck Fixed Duration
