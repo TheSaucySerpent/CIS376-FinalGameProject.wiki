@@ -695,8 +695,59 @@ Now you may notice that going back to hip fire is far slower than it use to be. 
 
 ![image](https://github.com/user-attachments/assets/f6601ff1-4f75-4760-8517-3aee3298c1d6)
 
+Now set the boolean accordingly in `Update()`:
 
+![image](https://github.com/user-attachments/assets/8c5809d6-dacc-402c-94bb-b9c4a4e600fa)
 
+In `FireWeapon()`, ensure the hip fire recoil animation is only being triggered if we are not in ADS mode:
+
+![image](https://github.com/user-attachments/assets/3be0c4a7-398d-4961-8457-543a5de391b9)
+
+9. Now we want to create the recoil animation for ADS mode. Go to the ADS idle animation and copy the first keyframe (highlight it and do CTRL+C), then paste it in a new animation called ADS_recoil_M1911. This animation should be 10 frames, with frame 5 being the recoil (moving the pistol back along the Z-Axis). Make sure the animation ends in the same position it started at frame 0 so that it doesn't jump!
+
+10. You should now see the new animation in your animator:
+
+![image](https://github.com/user-attachments/assets/c3647dc4-c156-4f3f-b535-8923e8ec36a3)
+
+Make the proper transitions between ADS idle and ADS recoil:
+
+![image](https://github.com/user-attachments/assets/851554b2-8021-4664-ba5d-75b5c4a7ee39)
+
+11. Make a new trigger called RECOIL_ADS and put it as a condition from ADS idle to ADS recoil. Also uncheck exit time and ensure you have the following settings for an instant transition into the ADS recoil animation:
+
+![image](https://github.com/user-attachments/assets/a028977f-7879-4cd4-b2ce-d2f895e285b7)
+
+The transition back to IDLE can be left as it is.
+
+12. Now change FireWeapon to set the proper trigger for the recoil animation when in ADS:
+
+![image](https://github.com/user-attachments/assets/95fc64bb-8bde-403b-88d1-3c8b772659c3)
+
+13. Make sure the animations you created are in the animations folder for organization. Then, make sure all the recoil animations have loop time disabled so that the animation only happens once.
+
+14. Here Mike talks about getting rid of the dot in the center of the screen when you ADS. I actually like it for my project because of the ADS position of my weapon being more like DOOM where its a little lower on the screen, but if desired you can change this by following his video. He starts doing these changes at 17:50 on the video.
+
+15. We now want to do the same thing for the assault rifle, so simply copy what you did for the pistol and make tweaks to the animation speeds if needed. I wound up making the exit time from ADS idle to hip fire idle longer, around 0.2.
+
+16. While creating the assault rifle animations, I noticed I was getting the same problem for if you reload in ADS with the assault rifle where it will queue up the hip fire reload animation. To fix this, change the `Reload()` like so (I don't want an ADS reload animation right now):
+
+![image](https://github.com/user-attachments/assets/fcb52403-4477-4634-b92d-181b421e8734)
+
+17. No we want to make the spread less if we are in ADS mode. First, add 2 new variables to the top of the Weapon script where we declare spreadIntensity. Lets also give headers to all the different groups of variables for organization. You can check my file to see what I did for the headers, go off of Mike's video, or simply make them whatever you want them to be:
+
+![image](https://github.com/user-attachments/assets/781dd44f-2df1-4d84-af7f-3fa3d49e976a)
+
+18. Tweak the hip fire and ADS spread intensities accordingly in the inspector. 
+
+M1911: 
+
+![image](https://github.com/user-attachments/assets/a2293bfe-1f6e-490f-86d1-4d1f9c63bc12)
+
+M4_8:
+
+![image](https://github.com/user-attachments/assets/79742aac-c7b3-4ea4-a1ed-843caf96f3de)
+
+ 
 
 
 ## Adding Procedurally Generated Terrain:
