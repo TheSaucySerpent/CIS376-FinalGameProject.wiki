@@ -1324,6 +1324,128 @@ public class ZombieAttackState : StateMachineBehaviour
 }
 ```
 
+15. Add a Player tag to the Player
+
+16. Remove the Walking animation logic from the Enemy script since it is covered by the State Machine now:
+
+![image](https://github.com/user-attachments/assets/02003801-fcfa-44b8-84ef-235773ff9113)
+
+17. Create an empty object named WaypointsCluster
+
+18. Create a Waypoints Tag and add it to WaypointsCluster
+
+19. Add a Sphere to the WaypointsCluster
+    * scale it to (0.5, 0.5, 0.5)
+    * remove the Mesh Renderer and Sphere Collider (may want to do this after you position them in next step)
+
+20. Duplicate the Spheres and place them around the map
+
+21. Change the Idle Time for Idle_State to 4
+
+22. Change the Patrol Speed for Patrolling_State to 1.5
+
+23. Create the following method in the Enemy Script to see the different ranges of Zombie states (`OnDrawGizmos()` is a Unity built-in):
+
+![image](https://github.com/user-attachments/assets/e7ab2cd7-4121-4981-bbf0-4622da358b84)
+
+Now you should be able to see the Gizmos we are drawing. You can also turn on Gizmos in the Game window to see them there too if desired.
+
+24. We don't want to clip through the Zombie when it is attacking us. Change the Clipping Planes Near on the Main Camera to be 0.01 to fix this.
+
+25. Now we want to make the Zombie able to kill the Player. We need to find the right hand the Zombie is swiping with when attacking. Mine was buried in the Zombie component:
+
+![image](https://github.com/user-attachments/assets/9391f820-abc6-4355-a1f8-3fceb3be800b)
+
+26. Add a sphere to this hand and make the scale (0.1, 0.1, 0.1). Move the sphere to the end of the hand and rename it to ZombieHand. On the Sphere Collider, check Is Trigger. Add a tag named ZombieHand.
+
+27. Create a script named Player. If you already have a Player script on your player for handling the movement rename that one to PlayerMovement. Add the Player script to the body of the player and add this to it:
+
+```C#
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    public int HP = 100;
+
+    public void TakeDamage(int damageAmount)
+  {
+    // decrease the HP of the enemy by the damage amount
+    HP -= damageAmount;
+
+    // check if the player is dead
+    if (HP <= 0)
+    {
+        print("Player Dead");
+    }
+    else
+    {
+        print("Player Hit");
+    }
+  }
+
+  private void OnTriggerEnter(Collider other)
+  {
+    // check if the ZombieHand hit us
+    if (other.CompareTag("ZombieHand"))
+    {
+        TakeDamage(25); // take 25 damage on hit
+    }
+  }
+}
+```
+28. Create 2 more scripts: `Zombie` and `ZombieHand`. Drag the `ZombieHand` script on the ZombieHand, and the `Zombie` script on the actual zombie.
+
+**Zombie Script**
+
+```C#
+using UnityEngine;
+
+public class Zombie : MonoBehaviour
+{
+    // reference to the zombie hand
+    public ZombieHand zombieHand;
+
+    // damage the zombie will inflict on the player
+    public int zombieDamage;
+
+    public void Start()
+    {
+        zombieHand.damage = zombieDamage; // the zombie hand will inflict the zombie damage
+    }
+}
+
+```
+
+** ZombieHand Script **
+
+```C#
+using UnityEngine;
+
+public class ZombieHand : MonoBehaviour
+{
+    public int damage; // the damage this hand will inflict on the player
+}
+```
+29. Inside the Player script, you can now make the Player take non constant damage based on the amount decided by the ZombieHand script:
+
+```C#
+private void OnTriggerEnter(Collider other)
+  {
+    // check if the ZombieHand hit us
+    if (other.CompareTag("ZombieHand"))
+    {
+        // get the damage amount from the ZombieHand script
+        TakeDamage(other.gameObject.GetComponent<ZombieHand>().damage);
+    }
+  }
+```
+
+Now different Zombies can deal different amounts of damage! For now my Zombie just does 25 damage.
+
+30. Now drag the ZombieHand object to the appropriate place in the Zombie script:
+
+![image](https://github.com/user-attachments/assets/930cfbcb-9d3d-4846-9c95-21773cd7ead5)
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
