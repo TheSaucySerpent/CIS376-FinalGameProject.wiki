@@ -1046,7 +1046,13 @@ Also implement the `Update()` method:
 
 23. Disable the Click To Move script
 
-24.
+24. Create a transition from Zombie Reaction Hit back to Idle so the Zombie doesn't freeze up after being shot:
+
+![image](https://github.com/user-attachments/assets/4ab2d710-32a8-481d-aace-af8a314cec95)
+
+25. Disable to Zombie's Collider and Nav Agent after death to prevent weird behavior:
+
+![image](https://github.com/user-attachments/assets/7ac39ae7-bceb-494f-8e2e-9655faa51da7)
 
 # References
 ---
