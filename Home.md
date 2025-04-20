@@ -562,7 +562,7 @@ You should no longer see the sprites get added to the GameWorld with these chang
 
 https://assetstore.unity.com/packages/3d/props/ammo-157327
 
-Fix the texture / material and drag it into the scene. Make sure the changes are applied to the original prefab. Also make sure the Ammobox has a Box Collider, or the highlighting we're about to do won't work!
+Fix the texture / material and drag it into the scene. Make sure the changes are applied to the original prefab. Also make sure the Ammobox has a Box Collider, or the outlining we're about to do won't work!
 
 2. Create a new script named AmmoBox
 
