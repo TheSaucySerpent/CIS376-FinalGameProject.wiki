@@ -749,7 +749,29 @@ M4_8:
 
  19. Change the `Awake()` method to set the default spread intensity as the hip fire spread:
 
+![image](https://github.com/user-attachments/assets/388dddbb-a7f1-49a9-b9ba-052c3f11a5af)
 
+20. Inside the `Update()` method also change the spread intensity according to if we are in ADS mode or not:
+
+![image](https://github.com/user-attachments/assets/a9282af9-1f2d-46aa-ac5b-f60f74eb5ca8)
+
+21. Move the logic for entering/exiting ADS to separate functions (could also make them one function if desired):
+
+![image](https://github.com/user-attachments/assets/9fd271b9-fce6-4029-842a-a9267c071db5)
+
+22. Mike ends the video informing of a bug he found with the following code where the spread only applied to the y-axis:
+
+![image](https://github.com/user-attachments/assets/92f386cd-c5cd-432b-8a23-ece99f755451)
+
+He fixes this like to allow horizontal recoil like so:
+
+![image](https://github.com/user-attachments/assets/95c45f91-e4fc-474b-a3e3-022b944ec1bd)
+
+23. Mike also had the following bug where he switched enabling/disabling the middle dot on ADS, but I'm not using that for my game right now. Here is what it should look like:
+
+![image](https://github.com/user-attachments/assets/07d3eca3-e156-4fe6-825d-9e6ea1ca970f)
+
+24. Apply the overrides we made to the Prefabs for the M1911 and M4_8
 
 ## Adding Procedurally Generated Terrain:
 
