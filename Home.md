@@ -747,7 +747,8 @@ M4_8:
 
 ![image](https://github.com/user-attachments/assets/79742aac-c7b3-4ea4-a1ed-843caf96f3de)
 
- 
+ 19. Change the `Awake()` method to set the default spread intensity as the hip fire spread:
+
 
 
 ## Adding Procedurally Generated Terrain:
