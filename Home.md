@@ -1029,7 +1029,24 @@ Also implement the `Update()` method:
 
 20. On the Zombie's Nav Mesh Agent, change the Speed to 1.5 and the Accerleration to 20. Angular Speed should also be 2000 for now.
 
+21. Create the following triggers:
 
+![image](https://github.com/user-attachments/assets/ed09db95-372a-435b-b5be-38da0e49cd89)
+
+22. Drag both Dying animations and the Reaction Hit animation into the Animator
+    * Create transitions from Any State to the 2 death animations and the Reaction Hit animation
+    * Set the triggers accordingly
+    * Remove exit time for all of the transitions
+    * Change the Transition Duration for all new transitions to 0.2
+    * Change the speed of Zombie Reaction Hit to 2
+
+22. In the Zombie script, make the following changes to ensure a random death animation is selected each time:
+
+![image](https://github.com/user-attachments/assets/ad617a28-6c82-41bf-856f-ff2a61a790d3)
+
+23. Disable the Click To Move script
+
+24.
 
 # References
 ---
