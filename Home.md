@@ -773,6 +773,11 @@ He fixes this like to allow horizontal recoil like so:
 
 24. Apply the overrides we made to the Prefabs for the M1911 and M4_8
 
+25. I looked into it and what we had the first time was actually correct for the spread, not what Mike said to do. You're game may be different, but I think how your weapons are position / rotated for the player is what is causing issues for him. Mine works perfectly fine like this:
+
+![image](https://github.com/user-attachments/assets/071642e3-9f6f-4772-a30d-317f236b5f80)
+
+
 ## Adding Procedurally Generated Terrain:
 
 This section will be a little bit different than the others, as I'm deviating from the tutorial so that I can add the map I want to use for my project. Since our professor requires that something for our game be procedurally generated, my partner and I chose to create a procedurally generated map first in Blender and then add it as a package in Unity. This is done so that the map is not generated at runtime (because we want to place static things on it, but it is still technically procedurally generated. To get this, go to the following google drive link: 
