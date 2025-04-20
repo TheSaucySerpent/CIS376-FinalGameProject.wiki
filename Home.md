@@ -576,6 +576,7 @@ Fix the texture / material and drag it into the scene. Make sure the changes are
 
 ![image](https://github.com/user-attachments/assets/27baf56e-2f1c-417c-a5af-428deec8c10c)
 
+5. Add the Outline script to the Ammo Box
 
 # References
 ---
