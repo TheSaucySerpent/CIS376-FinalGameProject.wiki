@@ -777,7 +777,6 @@ He fixes this like to allow horizontal recoil like so:
 
 ![image](https://github.com/user-attachments/assets/071642e3-9f6f-4772-a30d-317f236b5f80)
 
-
 ## Adding Procedurally Generated Terrain:
 
 This section will be a little bit different than the others, as I'm deviating from the tutorial so that I can add the map I want to use for my project. Since our professor requires that something for our game be procedurally generated, my partner and I chose to create a procedurally generated map first in Blender and then add it as a package in Unity. This is done so that the map is not generated at runtime (because we want to place static things on it, but it is still technically procedurally generated. To get this, go to the following google drive link: 
@@ -789,6 +788,73 @@ https://drive.google.com/file/d/1YVMIx9lW4-eEBYb6JUKpymCv9ATrTfW8/view?usp=shari
 3. Add the Ground Layer to it so that you can jump in this area of the game world as well.
 
 For now, we will leave the game world as is to focus on more import things like Zombies for the game
+
+## Enemies: Nav Agent:
+
+1. In testing you may notice that the weapons are always visible, even when behind a wall or other object. This is because the weapons are always part of the Weapon Render layer, meaning they will always be rendered. To fix this, add the following changes to the Weapon script's `Update()` method: 
+
+![image](https://github.com/user-attachments/assets/8d3576f7-b24b-43b9-9b30-7ef9a33a8469)
+
+![image](https://github.com/user-attachments/assets/53de2c91-68c9-4ea5-be52-f5220377c6da)
+
+2. Change the layer of the weapons in your scene to default since the script handles it now. Also apply these changes to the Prefab via the override tab.
+
+3. Note: I was getting issues with the way Mike did it due to how my weapon's are structured, so I used a helper recursive method to make everything with the gun get set to the proper layer, as without it I was getting weird clipping issues with the different components of the gun where I could see them through each other (also make sure to change it when you set the layer back to Default):
+
+![image](https://github.com/user-attachments/assets/85ac4cc5-0e6c-432c-afec-d5007d942e97)
+
+4. Create a simple cylinder named Enemy
+    * Add a Nav Mesh Agent component
+
+5. Open the navigation panel by going to Window-->AI-->Navigation
+
+6. Add a Nav Mesh Surface to both the Ground and GameWorld components and bake them. In the scene view, you should now see a blue area where the enemies will be able to walk.
+
+7. If there are areas marked in blue that you don't want enemies to be able to walk on, add a NavMesh Modifier, check the Override Area square, and change the Area Type accordingly. Don't forget to rebake after! What I wound up doing is changing the default area of my world to Not Walkable and then applying Walkable only on the Plane component, with everything else being marked Not Walkable.
+
+8. Create a new script named ClickToMove in the Scripts folder:
+
+```C#
+using UnityEngine;
+using UnityEngine.AI;
+
+public class ClickToMove : MonoBehaviour
+{
+    private NavMeshAgent navAgent;
+
+    private void Start()
+    {
+        navAgent = GetComponent<NavMeshAgent>();
+    }
+
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+        {
+            // create a ray from the camera to the mouse position
+            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+            RaycastHit hit;
+
+            // check if the ray hits the ground
+            if (Physics.Raycast(ray, out hit, Mathf.Infinity, NavMesh.AllAreas))
+            {
+                // set the destination of the NavMeshAgent to the hit point
+                navAgent.SetDestination(hit.point);
+            }
+        }
+    }
+}
+```
+
+Add the script to the Enemy object.
+
+Now if you run the game and click on valid areas it should move the enemy to that location. Pretty Cool!
+
+[Cool Walking Guy Video](https://www.youtube.com/watch?v=vLZtdbQdQoc)
+
+9. Create a new script in the Scripts folder named Zombie:
+
+ 
 
 # References
 ---
@@ -842,6 +908,10 @@ https://www.youtube.com/watch?v=p0xzU-l4NDQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Aiming Down Sights (ADS)**
 
 https://www.youtube.com/watch?v=t4I1SPEjnK4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=13
+
+**Enemies: Nav Agent**
+
+https://www.youtube.com/watch?v=Mcs7Ykxe6Ko&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=16
 
 
 
