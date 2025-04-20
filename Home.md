@@ -579,6 +579,65 @@ Fix the texture / material and drag it into the scene. Make sure the changes are
 5. Add the Outline script to the Ammo Box
     * Make sure it is disabled to start
 
+6. Unpack the ammo box as a prefab and rename it to "M4_8Ammo, or a relevant name depending on your assault rifle name.
+
+7. Add the following to the AmmoBox script:
+
+![image](https://github.com/user-attachments/assets/edec76ca-0090-4459-bc4c-bf811e2b81e1)
+
+8. In the WeaponManager script, instead of passing `objectHitByRaycast.gameObject.name`, pass the hoveredAmmoBox component:
+
+![image](https://github.com/user-attachments/assets/268c9c8c-ea69-421d-85ae-9e83670e5544)
+
+Then in the WeaponManager script, change the PickupAmmo method accordingly: 
+
+![image](https://github.com/user-attachments/assets/ec56bc6f-368f-4f2b-b173-04332cc2c909)
+
+Now add the following to WeaponManager for the different types of ammo that the player has:
+
+![image](https://github.com/user-attachments/assets/48fb1dd2-fd2d-44fa-b6d8-a66f37c57b4b)
+
+Go back to PickupAmmo and change it to add the picked up ammo to the proper variable:
+
+![image](https://github.com/user-attachments/assets/e3e6134e-956e-422a-848f-37ae661b9ee2)
+
+Ensure that the AmmoBox is destroyed when it is picked up, otherwise the player may be able to infinitely pick it up:
+
+![image](https://github.com/user-attachments/assets/e4fb65ef-c383-4969-a993-40af5487aa6a)
+
+Also need to make sure we only allow reloading if the weapon has ammo: 
+
+![image](https://github.com/user-attachments/assets/7b4fe9ce-e43b-4cb6-b68b-c77e626291bc)
+
+Now create the method to return the appropriate total ammo based on the weapon model:
+
+![image](https://github.com/user-attachments/assets/dd4f537c-556a-433f-9e6f-4f67a3a3e35f)
+
+Now we need to change ReloadCompleted to reload based on the amount of bullets left:
+
+![image](https://github.com/user-attachments/assets/a98237ae-0a0f-468b-a67b-73fd43a78112)
+
+Now in WeaponManager we create the DecreaseTotalAmmo method:
+
+![image](https://github.com/user-attachments/assets/6bbb6481-f4cc-4aed-b7db-064fe90e84d7)
+
+9. Finally, we want to display the total amount of bullets left rather than the magazine size. First move CheckAmmoLeftFor into WeaponManager:
+
+![image](https://github.com/user-attachments/assets/44028f30-8228-4b66-aca8-a7734053012e)
+
+Now change TotalAmmoUI to display the amount of ammo left for that weapon:
+
+![image](https://github.com/user-attachments/assets/ab71186f-640a-45eb-81c3-fb519492fcf9)
+
+References to CheckAmmoLeftFor in the Weapon Script now need to refer to the WeaponManager Singleton instance, since we moved the method there:
+
+![image](https://github.com/user-attachments/assets/c654bb1d-7ce8-45de-8912-af7e6be8c0f6)
+
+10. Now create another AmmoBox for PistolAmmo, and change the AmmoBox script as desired. Make sure the Ammo Type is set to Pistol Ammo. After you've done this and have named your ammo boxes to RifleAmmo and PistolAmmo, drag them into our Prefabs folder so they can be easily reused. I also used a different material to make the different ammo boxes look visually distinct so that a player can tell which type of ammo they are picking up (white is pistol and green is rifle):
+
+![image](https://github.com/user-attachments/assets/f9a3d061-fb42-475f-b947-6f82b2fb4def)
+
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
