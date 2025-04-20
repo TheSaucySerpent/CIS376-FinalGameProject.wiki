@@ -779,6 +779,8 @@ He fixes this like to allow horizontal recoil like so:
 
 ## Adding Procedurally Generated Terrain:
 
+NOTE: Do not add these files to git as they are too big and will cause issues!!! Make sure you add the path to your .gitignore!!!
+
 This section will be a little bit different than the others, as I'm deviating from the tutorial so that I can add the map I want to use for my project. Since our professor requires that something for our game be procedurally generated, my partner and I chose to create a procedurally generated map first in Blender and then add it as a package in Unity. This is done so that the map is not generated at runtime (because we want to place static things on it, but it is still technically procedurally generated. To get this, go to the following google drive link: 
 
 https://drive.google.com/file/d/1YVMIx9lW4-eEBYb6JUKpymCv9ATrTfW8/view?usp=sharing
