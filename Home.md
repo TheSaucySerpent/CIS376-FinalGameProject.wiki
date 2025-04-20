@@ -784,6 +784,12 @@ This section will be a little bit different than the others, as I'm deviating fr
 
 https://drive.google.com/file/d/1YVMIx9lW4-eEBYb6JUKpymCv9ATrTfW8/view?usp=sharing
 
+1. Import the above package into your project by going to Assets->Import Package-->Custom Package
+2. Add Land 2 - Colliders to the Scene and change the name to GameWorld
+3. Add the Ground Layer to it so that you can jump in this area of the game world as well.
+
+For now, we will leave the game world as is to focus on more import things like Zombies for the game
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
