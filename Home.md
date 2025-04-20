@@ -887,6 +887,39 @@ public class Zombie : MonoBehaviour
   }
 }
 ```
+10. Create a new tag named Zombie and add it to the Enemy
+
+![image](https://github.com/user-attachments/assets/93e3381c-e970-4adf-a662-bdd30fa92544)
+
+![image](https://github.com/user-attachments/assets/77c2deeb-66eb-4f65-9bb6-c9e6c016dfd0)
+
+11. Add the following to the start of the Bullet Script for setting how much damage a bullet should do to our Zombies:
+
+![image](https://github.com/user-attachments/assets/fcf414c6-c7a8-4d7f-98ec-552cee3c47f3)
+
+Also add the following to OnCollisionEnter for handling when we hit a Zombie:
+
+![image](https://github.com/user-attachments/assets/26b1899d-074d-4ed3-96c0-6abf786e13b3)
+
+12. With the current implementation, all bullets will do the same amount of damage. This defeats the purpose of having different weapons, so to fix this we well make the following changes:
+
+Inside the Weapon script add the following:
+
+![image](https://github.com/user-attachments/assets/903fd6be-8866-49b2-b4ff-f9c7a2e9644c)
+
+Set the damage the bullet should do for the bullet script by reaching into it just after we instantiate it in `FireWeapon()`:
+
+![image](https://github.com/user-attachments/assets/bb20648a-8b72-4e98-9f8e-e56c1b4ccddc)
+
+13. Change the Weapon Damage for the pistol prefab to be 20 and the Weapon Damage of the M4_8 to be 25. These can be changed to whatever you desire, but for now I'm following the video.
+
+14. Add an Animator to the Enemy and change it so that for now it simply is destroyed when it dies rather than playing an animation:
+
+![image](https://github.com/user-attachments/assets/53483f55-76e8-4ed4-afd7-f22aa3d7e6c3)
+
+15. Disable the click to move script, since we don't want the enemy to move when we shoot (which is also done with left click). 
+
+If you test it, the Zombie should now die in 5 shots to a pistol and be destroyed upon death (4 shots for the M4_8)!
 
 # References
 ---
