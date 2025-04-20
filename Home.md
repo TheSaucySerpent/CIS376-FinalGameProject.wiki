@@ -923,6 +923,114 @@ Set the damage the bullet should do for the bullet script by reaching into it ju
 
 If you test it, the Zombie should now die in 5 shots to a pistol and be destroyed upon death (4 shots for the M4_8)!
 
+## Enemies: Zombie Model
+
+Mike's Code showed off a cool website I had no idea about in his video. This website is called [mixamo](https://www.mixamo.com/#/?page=1&query=Zombie&type=Character). Mixamo has some cool looking Zombies that we can use instead of the ones for free on the Unity Asset store, so I'm going to follow along with Mike's code but using a War Zombie because I'm going for a Nazi Zombies vibe from the original Call Of Duty Zombies in World at War.
+
+1. Download the model you want with the following settings:
+
+![image](https://github.com/user-attachments/assets/14412f88-12b1-4f41-9d89-c76dfb159a9c)
+
+2. We also want animations for the Zombie, so lets download them from the same site!
+
+Download animations with using the following settings:
+
+![image](https://github.com/user-attachments/assets/9cff7ae1-63a2-4966-b0c9-32204ee98a6c)
+
+These are the animations used in the video (make sure In Place is selected for all ones that move position since we will be controlling movement with a script):
+
+[Zombie Idle](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack)
+
+[Zombie Walking](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack) 
+
+[Zombie Run](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack)
+
+[Zombie Attack](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack)
+
+[Reaction Hit](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack)
+
+[Zombie Dying](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack)
+
+[Zombie Dead](https://www.mixamo.com/#/?page=1&query=Zombie&type=Motion%2CMotionPack)
+
+3. Create a folder in Assets for the Unity project named Zombie, and drag the model and animations we obtained in step 2 here:
+
+![image](https://github.com/user-attachments/assets/dd081153-5833-4fa2-9e4e-ebdd44a44f82)
+
+4. Select the model in the folder, click Rig, and change Animation Type to Humanoid. Click apply to save the changes.
+
+5. Select all the animations (should have 7 total), click Rig, and change Avatar Definition to Copy From Other Avatar. Make the source the model we downloaded earlier, and ensure it changes the animation type for all of animations to Humanoid. Click apply to save the changes.
+
+6. For each animation, click the arrow button and hover over the animation (the triangle logo) and hit CTRL+D to duplicate the animation outside of the prefab. After this is done we can delete the original animation prefabs. You should be left with this:
+
+![image](https://github.com/user-attachments/assets/c7b00934-ed99-4c79-9375-00bb3ba3801a)
+
+7. Enable Loop Time (check the box) for the Walking, Attack, Idle, and Run animations. Dying and reactions should not loop. 
+
+8. For each animation that has Loop Time enabled, do the following:
+    * Check Loop Pose
+    * Check Bake Into Pose for all
+    * Change Based Upon to Original for all
+
+It should look like these when you are done:
+
+![image](https://github.com/user-attachments/assets/a0080afc-2351-42e4-b369-ef48142c29eb)
+
+9. Change Based Upon to Original for all fields on all animations, even if they don't have Loop Time enabled!
+
+10. Create a new folder inside Assets-->Zombie named Textures
+
+11. Click on the model-->Materials-->Extract Textures and select the Textures folder
+    * Click on Fix Now for creating the Normals with with textures that have issues
+
+12. Drag the Zombie model into your scene and notice that it should now have all the proper textures!
+
+13. Unpack the Zombie Model Prefab and rename it to Zombie
+    * Change the scale to whatever looks best, I'm using 1.5 for now
+    * Tag the Zombie with the Zombie tag
+    * Add the Zombie script
+    * Add the Click to Move script
+    * Add a Nav Agent
+    * Add a Capsule Collider
+
+14. Add the following settings for the Nav Mesh Agent and Capsule Collider (or do whatever looks good to you)
+
+![image](https://github.com/user-attachments/assets/a06ee8b6-cff7-4334-9258-4903224e70d1)
+
+15. Delete the Enemy object
+
+16. Mike said with the next video we are going to be creating a state machine, but for now we just want to trigger a walking animation. 
+
+Add a reference to the Nav Mesh Agent at the start of the Zombie script:
+
+![image](https://github.com/user-attachments/assets/e8e2dc86-e335-4182-8d26-acf30801929a)
+
+Get a reference to the NavMeshAgent in `Start()`: 
+
+![image](https://github.com/user-attachments/assets/18072692-3f3b-437a-9b2d-341b828efe7e)
+
+Also implement the `Update()` method:
+
+![image](https://github.com/user-attachments/assets/91817e19-addf-4f51-a1f3-f8361bc7c87c)
+
+17. In the Zombie folder, create a new Animation Controller named Zombie
+    * On the Zombie Model, drag this Animation Controller into the Controller spot for the Animator
+
+18. Double click on the Animation Controller to open it in the Animator
+    * Drag the Zombie Idle animation in
+
+19. Drag the Walking animation in, and create a transition between Zombie Idle and Walking
+    * Make the condition for Zombie Idle --> Walking be a boolean named `isMoving` (from the script!)
+    * Do the same with the transition the other way but change the condition to `isMoving` being false
+    * Uncheck Has Exit Time for both transitions
+    * Set the transition duration from Zombie Idle to Walking to be 0.2, and uncheck Fixed Duration
+    * Set the transition duration from Walking to Zombie Idle to be 0.1, and uncheck Fixed Duration
+    * Increase the Speed of the walking animation to 2
+
+20. On the Zombie's Nav Mesh Agent, change the Speed to 1.5 and the Accerleration to 20. Angular Speed should also be 2000 for now.
+
+
+
 # References
 ---
 Credit to Mike's Code for this tutorial, please Subscribe to him and like his videos!
@@ -979,6 +1087,10 @@ https://www.youtube.com/watch?v=t4I1SPEjnK4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Enemies: Nav Agent**
 
 https://www.youtube.com/watch?v=Mcs7Ykxe6Ko&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=16
+
+**Enemies: Zombie Model**
+
+https://www.youtube.com/watch?v=jw-7m6dIPt4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=17
 
 
 
