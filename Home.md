@@ -637,6 +637,73 @@ References to CheckAmmoLeftFor in the Weapon Script now need to refer to the Wea
 
 ![image](https://github.com/user-attachments/assets/f9a3d061-fb42-475f-b947-6f82b2fb4def)
 
+## Aiming Down Sights (ADS):
+
+1. Take the pistol prefab and drag it to WeaponSlot_1
+
+2. Create a new animation for the pistol named ads_idle_M1911. Hit record and then on frame 0 change the pistol's position to where you want it to be when aiming down sights and stop recording. Make sure that both position and rotation are recorded. To do this, select add property for the animation, open the transform tab, and select rotation to add it to the recording:
+
+![image](https://github.com/user-attachments/assets/b89a931a-acd6-418d-a816-231f52a55643)
+
+3. Open the animator tab. You should see the following new animation from what was just recorded:
+
+![image](https://github.com/user-attachments/assets/6cf2c113-481a-41a0-84db-986199d415be)
+
+Since we want to be able to ADS no matter the state we are in, we will create a transition from Any State rather than a separate one for each possible state. The ads idle animation should then transition back to the regular idle animation, like so:
+
+![image](https://github.com/user-attachments/assets/331d16bb-1cd7-4dbf-adbf-402ce5581e65)
+
+Next, create a boolean named isADS and place it as a condition for the transition from Any State to the ADS idle animation:
+
+![image](https://github.com/user-attachments/assets/1850e066-79d8-43e1-bd62-126084df057d)
+
+Uncheck Fixed Duration and set the Transition Duration to 0.1 to make it feel more snappy:
+
+![image](https://github.com/user-attachments/assets/748635ca-055a-421d-86ad-4634efa5f9a0)
+
+Now make the transition back from ADS idle to regular idle have the following settings (exit time unchecked, fixed duration unchecked, transition duration 0.1, conditions: isADS being false):
+
+![image](https://github.com/user-attachments/assets/e086b368-b889-4f3f-9eac-cc1ab8e6c409)
+
+
+4. Inside the Weapon script, add the following to the Update method. This is not good practice but it will be changed later so that the animation is not triggered every frame:
+
+![image](https://github.com/user-attachments/assets/565148d1-8029-43b7-98f6-0e73ace26938)
+
+5. Click on the pistol, select the ADS idle animation, and decrease the Y-position of the pistol at the 30th frame in the recording before moving it back to the original position at the 60th frame. This will be our idle sway.
+    * You should be able to see the pistol ADS, but notice that the idle sway is not prevent. This is because it is constantly running the ADS idle animation rather than letting it play out. This is something that needs to be fixed and is caused by our changes in step 4.
+
+6. Add the enterADS and exitADS triggers to the animator:
+
+![image](https://github.com/user-attachments/assets/f1a14e53-f2ae-443c-a014-80b2222ffa23)
+
+Change the condition for entering ADS to be the enterADS trigger rather than the isADS bool. Do the same but with exitADS for the transition going back to the standard idle animation
+
+7. Now change the following in the Update method for the Weapon script so that we utilize the trigger rather than the boolean:
+
+![image](https://github.com/user-attachments/assets/9851ccf6-51b3-490a-aa00-2af30a54b119)
+
+You should now see the idle sway of the pistol in ADS mode. My animation was too fast, so we're also going to change the speed of the ADS idle animation to 0.2 so that it plays slower:
+
+![image](https://github.com/user-attachments/assets/5c75756a-5b66-4936-a003-f45bdb59b79c)
+
+Now you may notice that going back to hip fire is far slower than it use to be. To fix this, simply change the transition duration of ADS idle back to normal idle to be 0.05:
+
+![image](https://github.com/user-attachments/assets/d2629341-e903-497d-a328-8221cc18a172)
+
+8. You might have noticed another problem: when we shoot in ADS mode and then go back to hip fire, it plays the recoil animation. The reason for this is that since we are not in hip fire mode, the animations applied to it are being queued up rather than also playing for ADS mode. Then when we finally exit ADS it plays the queued up animation of the recoil. Obviously we don't want this, so lets fix it. Create the following boolean in the Weapon script:
+
+![image](https://github.com/user-attachments/assets/f6601ff1-4f75-4760-8517-3aee3298c1d6)
+
+
+
+
+
+## Adding Procedurally Generated Terrain:
+
+This section will be a little bit different than the others, as I'm deviating from the tutorial so that I can add the map I want to use for my project. Since our professor requires that something for our game be procedurally generated, my partner and I chose to create a procedurally generated map first in Blender and then add it as a package in Unity. This is done so that the map is not generated at runtime (because we want to place static things on it, but it is still technically procedurally generated. To get this, go to the following google drive link: 
+
+https://drive.google.com/file/d/1YVMIx9lW4-eEBYb6JUKpymCv9ATrTfW8/view?usp=sharing
 
 # References
 ---
@@ -686,6 +753,10 @@ https://www.youtube.com/watch?v=ccEKFQ6p0L4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 **Picking Up Ammo**
 
 https://www.youtube.com/watch?v=p0xzU-l4NDQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=12
+
+**Aiming Down Sights (ADS)**
+
+https://www.youtube.com/watch?v=t4I1SPEjnK4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=13
 
 
 
