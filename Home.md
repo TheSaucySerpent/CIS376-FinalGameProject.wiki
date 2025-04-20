@@ -1445,7 +1445,17 @@ Now different Zombies can deal different amounts of damage! For now my Zombie ju
 30. Now drag the ZombieHand object to the appropriate place in the Zombie script:
 
 ![image](https://github.com/user-attachments/assets/930cfbcb-9d3d-4846-9c95-21773cd7ead5)
+
 31. It looks like he wound up moving the Player script back on the actual Player rather than the Body. I like this better anyways, so I removed the one on Body. It seems like it works on Player far better than on the Body.
+
+32. Don't forget to disable the Sphere Renderer on the ZombieHand so you can't see it in game.
+
+## Adding Fog:
+
+Go to Window-->Rendering-->Lighting and make the following changes:
+
+![image](https://github.com/user-attachments/assets/0b6951dc-5568-4345-b351-70b84aa4aa31)
+
 
 # References
 ---
