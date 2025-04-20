@@ -1456,6 +1456,16 @@ Go to Window-->Rendering-->Lighting and make the following changes:
 
 ![image](https://github.com/user-attachments/assets/0b6951dc-5568-4345-b351-70b84aa4aa31)
 
+On the Main Camera do the following:
+
+![image](https://github.com/user-attachments/assets/ca0ea0da-8595-4c0e-980d-0ae8d5b8cb6e)
+
+1. Delete the Directional Light in the scene
+
+2. Download the following packages from Andrew:
+
+[Package 1](https://drive.google.com/file/d/1-vDw8N0GLSYUsLF5IHBgr8he_vObTmao/view)
+
 
 # References
 ---
