@@ -572,6 +572,9 @@ Fix the texture / material and drag it into the scene. Make sure the changes are
 
 ![image](https://github.com/user-attachments/assets/ebc782e3-69c8-4279-a0fd-1056ed1ed602)
 
+4. Now create the method for picking up ammo in WeaponManager:
+
+![image](https://github.com/user-attachments/assets/27baf56e-2f1c-417c-a5af-428deec8c10c)
 
 
 # References
