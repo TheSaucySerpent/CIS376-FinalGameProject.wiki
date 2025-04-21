@@ -1670,10 +1670,38 @@ Make it look as desired by making it stretch, centering it vertically and horizo
 
 ![image](https://github.com/user-attachments/assets/50126720-949e-4ad3-9e8c-b52b71cbe4ff)
 
-
 ![image](https://github.com/user-attachments/assets/d757cb74-3745-464e-827e-0c7a0de47ba7)
 
 ![image](https://github.com/user-attachments/assets/b44f4aa0-e50f-4d4d-82b7-6fc7385154fa)
+
+27. I lowered the Zombie Damage to 10 since the Player was dying in 4 hits which is undesirable
+
+28. Add the following to `SoundManager` for Player sound effects.
+
+![image](https://github.com/user-attachments/assets/c13ca673-3756-483c-8443-d8de39a7b1b6)
+
+29. On the SoundManager component, add a new Audio Source and make sure Play on Awake is disabled. Also lower the Volume to 0.7
+
+30. Download the [Player sounds zip file](https://drive.google.com/file/d/186Vq7emhqx2jjKGp_L3dHlpzDiVsEtDc/view) from Mike's video:
+    * Drag them in the Sounds folder, and rename Male Pain to Player Pain
+
+31. Drag these sounds and the Audio Source to the proper spots on the SoundManager script:
+
+![image](https://github.com/user-attachments/assets/cd0f7456-fad4-4aae-88ce-c739d78ac79b)
+
+32. Now play they sounds in the proper locations in the Player script:
+
+![image](https://github.com/user-attachments/assets/7389f2e8-e9c9-4774-b0bb-9c392a860717)
+
+33. Now we can add death music when the player dies. Add this to the SoundManager so we can use it:
+
+![image](https://github.com/user-attachments/assets/51bc97a4-a707-4c8e-a223-82aeda4c574e)
+
+34. Drag the Game Over Music you want to use to the appropriate place on the script. I'm using the song Horizon from Dying Light because it fit the theme and is one of my favorite games.
+
+We then set the clip to the gameOverMusic and play it after a slight delay:
+
+![image](https://github.com/user-attachments/assets/668718e2-fd14-41a3-a1fa-8c8e41d7e1ff)
 
 
 # References
