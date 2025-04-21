@@ -1450,7 +1450,7 @@ Now different Zombies can deal different amounts of damage! For now my Zombie ju
 
 32. Don't forget to disable the Sphere Renderer on the ZombieHand so you can't see it in game.
 
-## Adding Fog:
+## Adding Fog
 
 Go to Window-->Rendering-->Lighting and make the following changes:
 
@@ -1465,6 +1465,215 @@ On the Main Camera do the following:
 2. Download the following packages from Andrew:
 
 [Package 1](https://drive.google.com/file/d/1-vDw8N0GLSYUsLF5IHBgr8he_vObTmao/view)
+
+## Player Death
+
+1. Down the [BloodOverlay](https://drive.google.com/file/d/1mDiEqxkH4nMVQLikFhhyFU4PQDyQUQwd/view) from Mike's video and add it to Assets-->Art
+    * Change the Texture Type to Sprite
+
+2. Add the following reference to the bloodyScreen at the top of the Player script:
+
+![image](https://github.com/user-attachments/assets/7995f30e-56a5-4bd1-8b97-413d7fbb8c82)
+
+3. When the Player is hit start a Coroutine to show the BloodyScreenEffect:
+
+![image](https://github.com/user-attachments/assets/1057e975-6cba-439e-bdbf-18d9e96fa62b)
+
+Here is the `BloodyScreenEffect()` Method (before adding code from Pastebin):
+
+```C#
+private IEnumerator BloodyScreenEffect()
+  {
+    if (!bloodyScreen.activeInHierarchy)
+    {
+      bloodyScreen.SetActive(true);
+    }
+
+    // delay for 4 seconds
+    yield return new WaitForSeconds(4f);
+
+    if (bloodyScreen.activeInHierarchy)
+    {
+      bloodyScreen.SetActive(false);
+    }
+  }
+```
+4. Since we want to create a nice fade effect rather than instantly disabling the image we will use the following code Mike provided from [Pastebin](https://pastebin.com/srcTSEF0):
+
+EDIT: I'm really not a fan of the way he explained this part. The code from pastebin is completely different and although I understand in general what he is doing here I wish he explained it more rather than just dumping magic code into the file. Don't use Pastebin, instead just make the method look like this and read through the comments to understand it. If I'm able to I'll add more comments later but at the moment I am sick and trying to get this done ASAP as my assignment is due tomorrow:
+
+EDIT AGAIN: I think I may have looked at the wrong pastebin link originally and thats why I was getting frustrated. Regardless, the code below is correct.
+
+```C#
+private IEnumerator BloodyScreenEffect()
+  {
+    if (!bloodyScreen.activeInHierarchy)
+    {
+      bloodyScreen.SetActive(true);
+    }
+
+    var image = bloodyScreen.GetComponentInChildren<Image>();
+    
+    // set the initial alpha value to 1 (fully visible)
+    Color startColor = image.color;
+    startColor.a = 1f;
+    image.color = startColor;
+
+    float duration = 3f;
+    float elapsedTime = 0f;
+
+    while (elapsedTime < duration)
+    {
+      // calculate the new alpha value using Lerp
+      float alpha = Mathf.Lerp(1f, 0f, elapsedTime / duration);
+
+      // Update the color with the new alpha value
+      Color newColor = image.color;
+      newColor.a = alpha;
+      image.color = newColor;
+
+      // increment the elapsed time
+      elapsedTime += Time.deltaTime;
+
+      // wait for the next frame
+      yield return null;
+    }
+    
+    if (bloodyScreen.activeInHierarchy)
+    {
+      bloodyScreen.SetActive(false);
+    }
+  }
+```
+
+5. Move all the Canvas Objects to an empty game object called UI. I must have skipped the video where he started organizing the scene a little bit. We will organize the rest later if there is time.
+
+6. Create a new Canvas in UI with an Image in it. Rename the Image to BloodyScreen
+    * Click on the anchor presets, hold ALT and select stretch so that it fills the screen (should be bottom right)
+    * Drag the BloodyScreen from Art to the Source Image (if you're having issues with this make sure the Sprite Mode of the BloodyScreen is set to single)
+
+7. Drag the BloodyScreen into the Player:
+
+![image](https://github.com/user-attachments/assets/21046fc9-e959-4b07-beeb-50893ec39828)
+
+8. Make BloodyScreen invisible to start off. Now if you test the game you should see it appear when you get hit.
+
+9. Select the Main Camera, click on the Animation tab, and create a new animation in the animation folder named playerDeath
+    * For this animation, at the 60th frame lower the Y position and rotate 90 degrees about the Z axis. This will make it look like you are falling on your side
+
+10. Click on the Player Death animation in the Animations folder and disable Loop Time. Keep the Main Camera's Animator disabled, as we will enable it through the Player script when we die, which will cause the death animation to play:
+
+![image](https://github.com/user-attachments/assets/c0741a73-1d74-47f3-ba67-49e1eaf4f800)
+
+Go back and make sure the Animator is not selected!
+
+11. Inside the Canvas with the BloodyScreen, create a TMP named PlayerHealth and anchor it to the top left. Make sure you position it in the top left as well and give it the default text "Health". I also changed the font size to 20.
+
+12. Get a reference to the PlayerHealth TMP in the Player script
+
+![image](https://github.com/user-attachments/assets/2919bfa2-e5b9-4bbc-a677-b1f6953b6609)
+
+13. Set the player health accordingly on `Start()` and update it when we take damage:
+
+![image](https://github.com/user-attachments/assets/98bae09c-43fc-4a41-950e-580bbf5b11a5)
+
+![image](https://github.com/user-attachments/assets/468f8981-3a1b-48ba-bf7b-526ff4c55a31)
+
+We also want to hide the Player health when we die:
+
+![image](https://github.com/user-attachments/assets/6c8da910-5a3e-4c66-b28a-690cac951f0d)
+
+14. Drag the PlayerHealth TMP to the Player Health UI for the Player script:
+
+![image](https://github.com/user-attachments/assets/9ea47629-b9aa-4698-b2cd-4c75551d647e)
+
+15. Change the duration of the BloodyScreenEffect to be 2 in the Player script
+
+16. Create another image in the Canvas we've been editing and name it Blackout
+    * make it stretch to fit the screen in the anchor presets by holding ALT and selecting stretch in the bottom right corner
+    * change the color to be black and the alpha to be 0 so that it is transparent in the beginning
+
+17. Create a new script named ScreenBlackout. This is also from [pastebin](https://pastebin.com/0fRfiqYb):
+
+```C#
+using UnityEngine;
+using UnityEngine.UI;
+using System.Collections;
+ 
+public class ScreenFader : MonoBehaviour
+{
+    public Image fadeImage;
+    public float fadeDuration = 7.0f;
+ 
+    public void StartFade()
+    {
+        StartCoroutine(FadeOut());
+    }
+ 
+    private IEnumerator FadeOut()
+    {
+        float timer = 0f;
+        Color startColor = fadeImage.color;
+        Color endColor = new Color(0f, 0f, 0f, 1f); // Black with alpha 1.
+ 
+        while (timer < fadeDuration)
+        {
+            // Interpolate the color between start and end over time.
+            fadeImage.color = Color.Lerp(startColor, endColor, timer / fadeDuration);
+            timer += Time.deltaTime;
+            yield return null;
+        }
+ 
+        // Ensure the image is completely black at the end.
+        fadeImage.color = endColor;
+    }
+}
+```
+
+Make sure you rename the script to ScreenFader since that's what he called the class.
+
+18. Drag the script on the Player and make sure you set the Blackout Image:
+
+![image](https://github.com/user-attachments/assets/9b9b2a92-b79d-4cda-b67a-81ab3d425481)
+
+19. Call the `StartFade` method when the Player dies:
+
+![image](https://github.com/user-attachments/assets/6c963c21-d930-4ad7-811e-33ae451c81a2)
+
+20. Now we want to add a message when the player dies:
+
+![image](https://github.com/user-attachments/assets/d09c47aa-8dc6-4315-a7bc-84502caa09ce)
+
+![image](https://github.com/user-attachments/assets/d039429a-aa90-4deb-919b-a71921d8c7ef)
+
+21. Add a TMP to the same Canvas we have been editing and name it gameOverUI:
+
+Make it look as desired by making it stretch, centering it vertically and horizontally, and increasing the font size as desired
+
+![image](https://github.com/user-attachments/assets/0c4cf132-6353-41c9-976a-659124a6151f)
+
+22. Drag gameOverUI to the proper place on the Player script:
+
+![image](https://github.com/user-attachments/assets/17f58147-e8cf-4f23-b315-0dfa9c8f896e)
+
+23. Disable the relevant TMP so they are not visible off Start:
+
+![image](https://github.com/user-attachments/assets/199a4052-11b6-4c50-b6c9-b91a74af3149)
+
+24. Make sure you now activate the fadeImage in `StartFade()`
+
+![image](https://github.com/user-attachments/assets/bed21552-8bea-4fe2-a686-14d5153c5f1a)
+
+25. Set the Fade Duration for the ScreenFader script to be 3 seconds
+
+26. Make the following changes to the Player script to check if we are dead and prevent infinitely dying.
+
+![image](https://github.com/user-attachments/assets/50126720-949e-4ad3-9e8c-b52b71cbe4ff)
+
+
+![image](https://github.com/user-attachments/assets/d757cb74-3745-464e-827e-0c7a0de47ba7)
+
+![image](https://github.com/user-attachments/assets/b44f4aa0-e50f-4d4d-82b7-6fc7385154fa)
 
 
 # References
@@ -1532,4 +1741,6 @@ https://www.youtube.com/watch?v=jw-7m6dIPt4&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 
 https://www.youtube.com/watch?v=qE2IAsU_mKg&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=18
 
+**Player Death**
 
+https://www.youtube.com/watch?v=uCm9UzD4prI&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=21
