@@ -1994,6 +1994,15 @@ public class ZombieSpawnController : MonoBehaviour
 
 ![image](https://github.com/user-attachments/assets/d503394a-3e65-4354-836c-b56b380e3381)
 
+13. We want the Zombies to be able to detect the Player from further away so they are chasing more often, since we are trying to emulate COD Zombies:
+
+Change the gizmos in the Enemy script, then change the actual values in the Zombie Animator for the State scripts to be the same:
+
+![image](https://github.com/user-attachments/assets/4a81f88a-4e57-4d08-833c-5400f574f90a)
+
+Make sure the Stop Chasing Distance is higher than the Detection Area!
+
+14. On the ZombieSpawner, disable the Box Collider and Mesh Renderer so we don't see it and can't collide with it. Now turn the ZombieSpawner into a prefab by dragging it into the Prefabs folder
 
 # References
 ---
