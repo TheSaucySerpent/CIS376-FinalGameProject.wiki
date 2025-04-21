@@ -1703,6 +1703,142 @@ We then set the clip to the gameOverMusic and play it after a slight delay:
 
 ![image](https://github.com/user-attachments/assets/668718e2-fd14-41a3-a1fa-8c8e41d7e1ff)
 
+## Enemies: Zombie Spawn
+
+1. Create an empty object named ZombieSpawner
+    * Add a Cube to the ZombieSpawner so we can see where they will spawn from, and drag it to the desired location
+    * Make sure the Cube touches the ground so the NavMesh agent can be instantiated properly
+    * Add a script to the ZombieSpawner called ZombieSpawnController
+
+2. Add the boolean for checking if an enemy is dead in the Enemy script:
+
+![image](https://github.com/user-attachments/assets/abcc4cbb-b211-44d7-bbf5-cf3a893079ba)
+
+Update it accordingly if the Enemy dies:
+
+![image](https://github.com/user-attachments/assets/d910a425-901a-465e-ab9a-0938cec4d611)
+
+3. Now create the Zombie Spawn Controller script:
+
+```C#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ZombieSpawnController : MonoBehaviour
+{
+    public int initialZombiesPerWave = 5; // initial zombies per wave
+    public int currentZombiesPerWave; // the current zombies per wave (increases each round)
+
+    public float spawnDelay = 0.5f; // delay between spawning each zombie in the wave
+
+    public int currentWave = 0; // the current wave we are on
+    public float waveCooldown = 10.0f; // time in seconds between waves
+
+    public bool inCooldown;
+    public float cooldownCounter = 0; // only used for testing and the UI
+
+    // a list of all the currently alive zombies (to know when wave is over and how many zombies are left)
+    public List<Enemy> currentZombiesAlive;
+
+    // reference to the Zombie prefab
+    public GameObject zombiePrefab;
+
+  private void Start()
+  {
+    currentZombiesPerWave = initialZombiesPerWave; // set the initial zombies per wave
+
+    StartNextWave(); // start the first wave
+  }
+
+  private void StartNextWave()
+  {
+    currentZombiesAlive.Clear(); // clear the list of zombies (since we are starting a new wave)
+    currentWave++; // increase the current wave
+    StartCoroutine(SpawnWave()); // start spawning the zombies
+  }
+
+  private IEnumerator SpawnWave()
+  {
+    for (int i=0; i<currentZombiesPerWave; i++)
+    {
+      // generate a random offset from the spawner
+      Vector3 spawnOffset = new Vector3(Random.Range(-1.0f, 1.0f), 0f, Random.Range(-1.0f, 1.0f));
+      Vector3 spawnPosition = transform.position + spawnOffset; // apply the offset to the spawner's position
+
+      // instantiate the zombie prefab at the spawn position
+      var zombie = Instantiate(zombiePrefab, spawnPosition, Quaternion.identity);
+
+      // get the Enemy script
+      Enemy enemyScript = zombie.GetComponent<Enemy>();
+
+      // track this zombie by adding it to the list of zombies
+      currentZombiesAlive.Add(enemyScript);
+
+      yield return new WaitForSeconds(spawnDelay); // wait for the spawn delay before spawning the next zombie
+    }
+  }
+
+  private void Update()
+  {
+    // get all the dead zombies
+    List<Enemy> zombiesToRemove = new List<Enemy>();
+    foreach (Enemy zombie in currentZombiesAlive)
+    {
+        if (zombie.isDead)
+        {
+            // cannot change a list while iterating over it, so we do this instead
+            zombiesToRemove.Add(zombie);
+        }
+    }
+
+    // remove all the dead zombies
+    foreach (Enemy zombie in zombiesToRemove)
+    {
+        currentZombiesAlive.Remove(zombie);
+    }
+
+    // clear the list of zombies to remove
+    zombiesToRemove.Clear();
+
+    // Start cooldown if all zombies are dead
+    if (currentZombiesAlive.Count == 0 && inCooldown == false)
+    {
+        // cooldown for the next wave
+        StartCoroutine(WaveCooldownRoutine());
+    }
+
+    // run the cooldown counter
+    if (inCooldown)
+    {
+        cooldownCounter += Time.deltaTime;
+    }
+    else
+    {
+        cooldownCounter = waveCooldown;
+    }
+  }
+
+  private IEnumerator WaveCooldownRoutine()
+  {
+    // we are in cooldown
+    inCooldown = true;
+
+    // create the delay
+    yield return new WaitForSeconds(waveCooldown);
+
+    // we are no longer in cooldown
+    inCooldown = false;
+
+    currentZombiesPerWave *= 2; // increase the zombies per wave (double each wave)
+
+    StartNextWave(); // start the next wave
+  }
+}
+```
+
+4. Create a prefab of the Zombie by dragging the one in the scene to the Prefabs folder
+    * Now delete the zombie from the scene, since they will be spawned
 
 # References
 ---
@@ -1771,4 +1907,8 @@ https://www.youtube.com/watch?v=qE2IAsU_mKg&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8Vb
 
 **Player Death**
 
-https://www.youtube.com/watch?v=uCm9UzD4prI&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=21
+https://www.youtube.com/watch?v=uCm9UzD4prI&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=20
+
+**Enemies: Zombie Spawn**
+
+https://www.youtube.com/watch?v=woOU6ltYdbQ&list=PLtLToKUhgzwm1rZnTeWSRAyx9tl8VbGUE&index=21
